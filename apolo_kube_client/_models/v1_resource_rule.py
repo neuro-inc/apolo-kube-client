@@ -18,7 +18,7 @@ class V1ResourceRule(BaseConfiguredModel):
         list[str],
         Field(
             alias="apiGroups",
-            description="""APIGroups is the name of the APIGroup that contains the resources.  If multiple API groups are specified, any action requested against one of the enumerated resources in any API group will be allowed.  "*" means all.""",
+            description="""apiGroups is the name of the APIGroup that contains the resources.  If multiple API groups are specified, any action requested against one of the enumerated resources in any API group will be allowed.  "*" means all.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),
@@ -28,7 +28,7 @@ class V1ResourceRule(BaseConfiguredModel):
         list[str],
         Field(
             alias="resourceNames",
-            description="""ResourceNames is an optional white list of names that the rule applies to.  An empty set means that everything is allowed.  "*" means all.""",
+            description="""resourceNames is an optional white list of names that the rule applies to.  An empty set means that everything is allowed.  "*" means all.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),
@@ -37,7 +37,7 @@ class V1ResourceRule(BaseConfiguredModel):
     resources: Annotated[
         list[str],
         Field(
-            description="""Resources is a list of resources this rule applies to.  "*" means all in the specified apiGroups.
+            description="""resources is a list of resources this rule applies to.  "*" means all in the specified apiGroups.
  "*/foo" represents the subresource 'foo' for all resources in the specified apiGroups.""",
             exclude_if=lambda v: v == [],
         ),
@@ -47,6 +47,6 @@ class V1ResourceRule(BaseConfiguredModel):
     verbs: Annotated[
         list[str],
         Field(
-            description="""Verb is a list of kubernetes resource API verbs, like: get, list, watch, create, update, delete, proxy.  "*" means all."""
+            description="""verbs is a list of kubernetes resource API verbs, like: get, list, watch, create, update, delete, proxy.  "*" means all."""
         ),
     ]

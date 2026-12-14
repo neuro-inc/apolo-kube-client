@@ -30,6 +30,8 @@ class V1beta2ResourceClaimTemplateSpec(ResourceModel):
     spec: Annotated[
         V1beta2ResourceClaimSpec,
         Field(
-            description="""Spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here."""
+            description="""Spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.""",
+            exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
-    ]
+        BeforeValidator(_default_if_none(V1beta2ResourceClaimSpec)),
+    ] = V1beta2ResourceClaimSpec()

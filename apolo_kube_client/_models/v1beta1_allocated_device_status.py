@@ -55,7 +55,7 @@ The length of the raw data must be smaller or equal to 10 Ki.""",
         Field(
             description="""Driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
 
-Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver."""
+Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters."""
         ),
     ]
 

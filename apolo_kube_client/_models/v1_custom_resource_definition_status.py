@@ -36,6 +36,15 @@ class V1CustomResourceDefinitionStatus(BaseConfiguredModel):
         BeforeValidator(_collection_if_none("[]")),
     ] = []
 
+    observed_generation: Annotated[
+        int | None,
+        Field(
+            alias="observedGeneration",
+            description="""The generation observed by the CRD controller.""",
+            exclude_if=lambda v: v is None,
+        ),
+    ] = None
+
     stored_versions: Annotated[
         list[str],
         Field(

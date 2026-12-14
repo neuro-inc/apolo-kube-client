@@ -4,13 +4,18 @@ from typing import Annotated, ClassVar, Final
 from pydantic import BeforeValidator, Field
 
 from .base_model import BaseConfiguredModel
-from .utils import _collection_if_none
+from .utils import _collection_if_none, _default_if_none
 from .v1_container_status import V1ContainerStatus
 from .v1_host_ip import V1HostIP
+from .v1_node_allocatable_resource_claim_status import (
+    V1NodeAllocatableResourceClaimStatus,
+)
 from .v1_pod_condition import V1PodCondition
 from .v1_pod_extended_resource_claim_status import V1PodExtendedResourceClaimStatus
 from .v1_pod_ip import V1PodIP
 from .v1_pod_resource_claim_status import V1PodResourceClaimStatus
+from .v1_pod_volume_health import V1PodVolumeHealth
+from .v1_resource_requirements import V1ResourceRequirements
 
 
 __all__ = ("V1PodStatus",)
@@ -20,6 +25,16 @@ class V1PodStatus(BaseConfiguredModel):
     """PodStatus represents information about the status of a pod. Status may trail the actual state of a system, especially if the node that hosts the pod cannot contact the control plane."""
 
     kubernetes_ref: ClassVar[Final[str]] = "io.k8s.api.core.v1.PodStatus"
+
+    allocated_resources: Annotated[
+        dict[str, str],
+        Field(
+            alias="allocatedResources",
+            description="""AllocatedResources is the total requests allocated for this pod by the node. If pod-level requests are not set, this will be the total requests aggregated across containers in the pod.""",
+            exclude_if=lambda v: v == {},
+        ),
+        BeforeValidator(_collection_if_none("{}")),
+    ] = {}
 
     conditions: Annotated[
         list[V1PodCondition],
@@ -68,7 +83,7 @@ class V1PodStatus(BaseConfiguredModel):
         ),
     ] = None
 
-    host_i_ps: Annotated[
+    host_ips: Annotated[
         list[V1HostIP],
         Field(
             alias="hostIPs",
@@ -96,6 +111,16 @@ class V1PodStatus(BaseConfiguredModel):
         ),
     ] = None
 
+    node_allocatable_resource_claim_statuses: Annotated[
+        list[V1NodeAllocatableResourceClaimStatus],
+        Field(
+            alias="nodeAllocatableResourceClaimStatuses",
+            description="""NodeAllocatableResourceClaimStatuses contains the status of node-allocatable resources that were allocated for this pod through DRA claims. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages.""",
+            exclude_if=lambda v: v == [],
+        ),
+        BeforeValidator(_collection_if_none("[]")),
+    ] = []
+
     nominated_node_name: Annotated[
         str | None,
         Field(
@@ -109,7 +134,7 @@ class V1PodStatus(BaseConfiguredModel):
         int | None,
         Field(
             alias="observedGeneration",
-            description="""If set, this represents the .metadata.generation that the pod status was set based upon. This is an alpha field. Enable PodObservedGenerationTracking to be able to use this field.""",
+            description="""If set, this represents the .metadata.generation that the pod status was set based upon. The PodObservedGenerationTracking feature gate must be enabled to use this field.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -135,7 +160,7 @@ More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-
         ),
     ] = None
 
-    pod_i_ps: Annotated[
+    pod_ips: Annotated[
         list[V1PodIP],
         Field(
             alias="podIPs",
@@ -180,6 +205,15 @@ More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-
         BeforeValidator(_collection_if_none("[]")),
     ] = []
 
+    resources: Annotated[
+        V1ResourceRequirements,
+        Field(
+            description="""Resources represents the compute resource requests and limits that have been applied at the pod level if pod-level requests or limits are set in PodSpec.Resources""",
+            exclude_if=lambda v: not v.__pydantic_fields_set__,
+        ),
+        BeforeValidator(_default_if_none(V1ResourceRequirements)),
+    ] = V1ResourceRequirements()
+
     start_time: Annotated[
         datetime | None,
         Field(
@@ -188,3 +222,13 @@ More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-
             exclude_if=lambda v: v is None,
         ),
     ] = None
+
+    volume_health: Annotated[
+        list[V1PodVolumeHealth],
+        Field(
+            alias="volumeHealth",
+            description="""volumeHealth contains node-reported health for each volume the pod is using. Populated by the kubelet on the pod's node.""",
+            exclude_if=lambda v: v == [],
+        ),
+        BeforeValidator(_collection_if_none("[]")),
+    ] = []

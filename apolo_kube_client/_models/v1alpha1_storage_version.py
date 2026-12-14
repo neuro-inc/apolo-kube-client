@@ -42,22 +42,23 @@ class V1alpha1StorageVersion(ResourceModel):
     metadata: Annotated[
         V1ObjectMeta,
         Field(
-            description="""The name is <group>.<resource>.""",
-            exclude_if=lambda v: not v.__pydantic_fields_set__,
+            description="""metadata is the standard object metadata. The name is <group>.<resource>."""
         ),
-        BeforeValidator(_default_if_none(V1ObjectMeta)),
-    ] = V1ObjectMeta()
+    ]
 
     spec: Annotated[
         JsonType,
         Field(
-            description="""Spec is an empty spec. It is here to comply with Kubernetes API style."""
+            description="""spec is an empty spec. It is here to comply with Kubernetes API style.""",
+            exclude_if=lambda v: v == {},
         ),
-    ]
+    ] = {}
 
     status: Annotated[
         V1alpha1StorageVersionStatus,
         Field(
-            description="""API server instances report the version they can decode and the version they encode objects to when persisting objects in the backend."""
+            description="""status on the version the API server instance can decode from and encode objects to when persisting objects in the backend.""",
+            exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
-    ]
+        BeforeValidator(_default_if_none(V1alpha1StorageVersionStatus)),
+    ] = V1alpha1StorageVersionStatus()

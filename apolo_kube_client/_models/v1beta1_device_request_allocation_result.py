@@ -34,7 +34,7 @@ This is an alpha field and requires enabling the DRAAdminAccess feature gate. Ad
             alias="bindingConditions",
             description="""BindingConditions contains a copy of the BindingConditions from the corresponding ResourceSlice at the time of allocation.
 
-This is an alpha field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.""",
+This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),
@@ -46,7 +46,7 @@ This is an alpha field and requires enabling the DRADeviceBindingConditions and 
             alias="bindingFailureConditions",
             description="""BindingFailureConditions contains a copy of the BindingFailureConditions from the corresponding ResourceSlice at the time of allocation.
 
-This is an alpha field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.""",
+This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),
@@ -78,7 +78,7 @@ This field is populated only for devices that allow multiple allocations. All ca
         Field(
             description="""Driver specifies the name of the DRA driver whose kubelet plugin should be invoked to process the allocation once the claim is needed on a node.
 
-Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver."""
+Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters."""
         ),
     ]
 
@@ -109,6 +109,16 @@ Multiple devices may have been allocated per request."""
         ),
     ] = None
 
+    skip_node_operations: Annotated[
+        list[str],
+        Field(
+            alias="skipNodeOperations",
+            description="""SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for this allocated device when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. It is a copy of the ResourceSlice.spec.skipNodeOperations value at the time when the device was allocated.""",
+            exclude_if=lambda v: v == [],
+        ),
+        BeforeValidator(_collection_if_none("[]")),
+    ] = []
+
     tolerations: Annotated[
         list[V1beta1DeviceToleration],
         Field(
@@ -116,7 +126,7 @@ Multiple devices may have been allocated per request."""
 
 The maximum number of tolerations is 16.
 
-This is an alpha field and requires enabling the DRADeviceTaints feature gate.""",
+This is a beta field and requires enabling the DRADeviceTaints feature gate.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),

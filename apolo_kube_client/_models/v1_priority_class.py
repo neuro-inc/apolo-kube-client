@@ -54,7 +54,7 @@ class V1PriorityClass(ResourceModel):
     metadata: Annotated[
         V1ObjectMeta,
         Field(
-            description="""Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata""",
+            description="""metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1ObjectMeta)),
@@ -70,8 +70,9 @@ class V1PriorityClass(ResourceModel):
     ] = None
 
     value: Annotated[
-        int,
+        int | None,
         Field(
-            description="""value represents the integer value of this priority class. This is the actual priority that pods receive when they have the name of this class in their pod spec."""
+            description="""value represents the integer value of this priority class. This is the actual priority that pods receive when they have the name of this class in their pod spec.""",
+            exclude_if=lambda v: v is None,
         ),
-    ]
+    ] = None

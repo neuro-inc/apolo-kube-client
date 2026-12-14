@@ -16,19 +16,19 @@ class V1ParentReference(BaseConfiguredModel):
     group: Annotated[
         str | None,
         Field(
-            description="""Group is the group of the object being referenced.""",
+            description="""group is the group of the object being referenced.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
 
     name: Annotated[
-        str, Field(description="""Name is the name of the object being referenced.""")
+        str, Field(description="""name is the name of the object being referenced.""")
     ]
 
     namespace: Annotated[
         str | None,
         Field(
-            description="""Namespace is the namespace of the object being referenced.""",
+            description="""namespace is the namespace of the object being referenced.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -36,6 +36,6 @@ class V1ParentReference(BaseConfiguredModel):
     resource: Annotated[
         str,
         Field(
-            description="""Resource is the resource of the object being referenced."""
+            description="""resource is the resource of the object being referenced."""
         ),
     ]

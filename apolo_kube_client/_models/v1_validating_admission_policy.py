@@ -43,7 +43,7 @@ class V1ValidatingAdmissionPolicy(ResourceModel):
     metadata: Annotated[
         V1ObjectMeta,
         Field(
-            description="""Standard object metadata; More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata.""",
+            description="""metadata is the standard object metadata; More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata.""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1ObjectMeta)),
@@ -52,7 +52,7 @@ class V1ValidatingAdmissionPolicy(ResourceModel):
     spec: Annotated[
         V1ValidatingAdmissionPolicySpec,
         Field(
-            description="""Specification of the desired behavior of the ValidatingAdmissionPolicy.""",
+            description="""spec defines the desired behavior of the ValidatingAdmissionPolicy.""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1ValidatingAdmissionPolicySpec)),
@@ -61,7 +61,7 @@ class V1ValidatingAdmissionPolicy(ResourceModel):
     status: Annotated[
         V1ValidatingAdmissionPolicyStatus,
         Field(
-            description="""The status of the ValidatingAdmissionPolicy, including warnings that are useful to determine if the policy behaves in the expected way. Populated by the system. Read-only.""",
+            description="""status represents the current status of the ValidatingAdmissionPolicy, including warnings that are useful to determine if the policy behaves in the expected way. Populated by the system. Read-only.""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1ValidatingAdmissionPolicyStatus)),

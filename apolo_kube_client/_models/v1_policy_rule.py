@@ -18,17 +18,17 @@ class V1PolicyRule(BaseConfiguredModel):
         list[str],
         Field(
             alias="apiGroups",
-            description="""APIGroups is the name of the APIGroup that contains the resources.  If multiple API groups are specified, any action requested against one of the enumerated resources in any API group will be allowed. "" represents the core API group and "*" represents all API groups.""",
+            description="""apiGroups is the name of the APIGroup that contains the resources.  If multiple API groups are specified, any action requested against one of the enumerated resources in any API group will be allowed. "" represents the core API group and "*" represents all API groups.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),
     ] = []
 
-    non_resource_ur_ls: Annotated[
+    non_resource_urls: Annotated[
         list[str],
         Field(
             alias="nonResourceURLs",
-            description="""NonResourceURLs is a set of partial urls that a user should have access to.  *s are allowed, but only as the full, final step in the path Since non-resource URLs are not namespaced, this field is only applicable for ClusterRoles referenced from a ClusterRoleBinding. Rules can either apply to API resources (such as "pods" or "secrets") or non-resource URL paths (such as "/api"),  but not both.""",
+            description="""nonResourceURLs is a set of partial urls that a user should have access to.  *s are allowed, but only as the full, final step in the path Since non-resource URLs are not namespaced, this field is only applicable for ClusterRoles referenced from a ClusterRoleBinding. Rules can either apply to API resources (such as "pods" or "secrets") or non-resource URL paths (such as "/api"),  but not both.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),
@@ -38,7 +38,7 @@ class V1PolicyRule(BaseConfiguredModel):
         list[str],
         Field(
             alias="resourceNames",
-            description="""ResourceNames is an optional white list of names that the rule applies to.  An empty set means that everything is allowed.""",
+            description="""resourceNames is an optional white list of names that the rule applies to.  An empty set means that everything is allowed.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),
@@ -47,7 +47,7 @@ class V1PolicyRule(BaseConfiguredModel):
     resources: Annotated[
         list[str],
         Field(
-            description="""Resources is a list of resources this rule applies to. '*' represents all resources.""",
+            description="""resources is a list of resources this rule applies to. '*' represents all resources.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),
@@ -56,6 +56,6 @@ class V1PolicyRule(BaseConfiguredModel):
     verbs: Annotated[
         list[str],
         Field(
-            description="""Verbs is a list of Verbs that apply to ALL the ResourceKinds contained in this rule. '*' represents all verbs."""
+            description="""verbs is a list of Verbs that apply to ALL the ResourceKinds contained in this rule. '*' represents all verbs."""
         ),
     ]

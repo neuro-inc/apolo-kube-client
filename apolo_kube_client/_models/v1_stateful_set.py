@@ -50,12 +50,11 @@ class V1StatefulSet(ResourceModel):
     ] = V1ObjectMeta()
 
     spec: Annotated[
-        V1StatefulSetSpec | None,
+        V1StatefulSetSpec,
         Field(
-            description="""Spec defines the desired identities of pods in this set.""",
-            exclude_if=lambda v: v is None,
+            description="""Spec defines the desired identities of pods in this set."""
         ),
-    ] = None
+    ]
 
     status: Annotated[
         V1StatefulSetStatus | None,

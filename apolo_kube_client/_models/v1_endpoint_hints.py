@@ -20,7 +20,7 @@ class V1EndpointHints(BaseConfiguredModel):
         list[V1ForNode],
         Field(
             alias="forNodes",
-            description="""forNodes indicates the node(s) this endpoint should be consumed by when using topology aware routing. May contain a maximum of 8 entries. This is an Alpha feature and is only used when the PreferSameTrafficDistribution feature gate is enabled.""",
+            description="""forNodes indicates the node(s) this endpoint should be consumed by when using topology aware routing. May contain a maximum of 8 entries.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),

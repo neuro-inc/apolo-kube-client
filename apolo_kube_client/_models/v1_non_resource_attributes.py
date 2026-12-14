@@ -18,7 +18,7 @@ class V1NonResourceAttributes(BaseConfiguredModel):
     path: Annotated[
         str | None,
         Field(
-            description="""Path is the URL path of the request""",
+            description="""path is the URL path of the request""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -26,7 +26,7 @@ class V1NonResourceAttributes(BaseConfiguredModel):
     verb: Annotated[
         str | None,
         Field(
-            description="""Verb is the standard HTTP verb""",
+            description="""verb is the standard HTTP verb""",
             exclude_if=lambda v: v is None,
         ),
     ] = None

@@ -17,38 +17,34 @@ class V1alpha1ServerStorageVersion(BaseConfiguredModel):
     )
 
     api_server_id: Annotated[
-        str | None,
+        str,
         Field(
             alias="apiServerID",
-            description="""The ID of the reporting API server.""",
-            exclude_if=lambda v: v is None,
+            description="""apiServerID is the ID of the reporting API server.""",
         ),
-    ] = None
+    ]
 
     decodable_versions: Annotated[
         list[str],
         Field(
             alias="decodableVersions",
-            description="""The API server can decode objects encoded in these versions. The encodingVersion must be included in the decodableVersions.""",
-            exclude_if=lambda v: v == [],
+            description="""decodableVersions are the encoding versions the API server can handle to decode. The API server can decode objects encoded in these versions. The encodingVersion must be included in the decodableVersions.""",
         ),
-        BeforeValidator(_collection_if_none("[]")),
-    ] = []
+    ]
 
     encoding_version: Annotated[
-        str | None,
+        str,
         Field(
             alias="encodingVersion",
-            description="""The API server encodes the object to this version when persisting it in the backend (e.g., etcd).""",
-            exclude_if=lambda v: v is None,
+            description="""encodingVersion the API server encodes the object to when persisting it in the backend (e.g., etcd).""",
         ),
-    ] = None
+    ]
 
     served_versions: Annotated[
         list[str],
         Field(
             alias="servedVersions",
-            description="""The API server can serve these versions. DecodableVersions must include all ServedVersions.""",
+            description="""servedVersions lists all versions the API server can serve. DecodableVersions must include all ServedVersions.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),

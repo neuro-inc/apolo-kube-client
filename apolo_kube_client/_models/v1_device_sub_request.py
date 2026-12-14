@@ -5,6 +5,7 @@ from pydantic import BeforeValidator, Field
 from .base_model import BaseConfiguredModel
 from .utils import _collection_if_none, _default_if_none
 from .v1_capacity_requirements import V1CapacityRequirements
+from .v1_device_derived_attribute import V1DeviceDerivedAttribute
 from .v1_device_selector import V1DeviceSelector
 from .v1_device_toleration import V1DeviceToleration
 
@@ -61,6 +62,24 @@ Applies to each device allocation. If Count > 1, the request fails if there aren
         ),
     ] = None
 
+    derived_attributes: Annotated[
+        list[V1DeviceDerivedAttribute],
+        Field(
+            alias="derivedAttributes",
+            description="""DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+
+Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
+
+Every derived attribute defined in this list must be referenced by at least one MatchAttribute or DistinctAttribute constraint in the `.devices.constraints` list.
+
+The maximum number of derived attributes is 32.
+
+This is an alpha field and requires enabling the DRADerivedAttributes feature gate.""",
+            exclude_if=lambda v: v == [],
+        ),
+        BeforeValidator(_collection_if_none("[]")),
+    ] = []
+
     device_class_name: Annotated[
         str,
         Field(
@@ -102,7 +121,7 @@ In addition, should any of the allocated devices get tainted with NoExecute afte
 
 The maximum number of tolerations is 16.
 
-This is an alpha field and requires enabling the DRADeviceTaints feature gate.""",
+This is a beta field and requires enabling the DRADeviceTaints feature gate.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),

@@ -209,7 +209,7 @@ class V1PersistentVolumeSpec(BaseConfiguredModel):
         V1VolumeNodeAffinity,
         Field(
             alias="nodeAffinity",
-            description="""nodeAffinity defines constraints that limit what nodes this volume can be accessed from. This field influences the scheduling of pods that use this volume.""",
+            description="""nodeAffinity defines constraints that limit what nodes this volume can be accessed from. This field influences the scheduling of pods that use this volume. This field is mutable if MutablePVNodeAffinity feature gate is enabled.""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1VolumeNodeAffinity)),
@@ -237,7 +237,7 @@ class V1PersistentVolumeSpec(BaseConfiguredModel):
         V1PortworxVolumeSource | None,
         Field(
             alias="portworxVolume",
-            description="""portworxVolume represents a portworx volume attached and mounted on kubelets host machine. Deprecated: PortworxVolume is deprecated. All operations for the in-tree portworxVolume type are redirected to the pxd.portworx.com CSI driver when the CSIMigrationPortworx feature-gate is on.""",
+            description="""portworxVolume represents a portworx volume attached and mounted on kubelets host machine. Deprecated: PortworxVolume is deprecated. All operations for the in-tree portworxVolume type are redirected to the pxd.portworx.com CSI driver.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None

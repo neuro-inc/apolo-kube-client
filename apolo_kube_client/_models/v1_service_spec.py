@@ -34,7 +34,7 @@ class V1ServiceSpec(BaseConfiguredModel):
         ),
     ] = None
 
-    cluster_i_ps: Annotated[
+    cluster_ips: Annotated[
         list[str],
         Field(
             alias="clusterIPs",
@@ -46,7 +46,7 @@ This field may hold a maximum of two entries (dual-stack IPs, in either order). 
         BeforeValidator(_collection_if_none("[]")),
     ] = []
 
-    external_i_ps: Annotated[
+    external_ips: Annotated[
         list[str],
         Field(
             alias="externalIPs",

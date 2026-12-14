@@ -53,6 +53,8 @@ class V1beta2DeviceClass(ResourceModel):
 
 This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
 
-Changing the spec automatically increments the metadata.generation number."""
+Changing the spec automatically increments the metadata.generation number.""",
+            exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
-    ]
+        BeforeValidator(_default_if_none(V1beta2DeviceClassSpec)),
+    ] = V1beta2DeviceClassSpec()

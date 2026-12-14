@@ -44,7 +44,7 @@ class V1PodCondition(BaseConfiguredModel):
         int | None,
         Field(
             alias="observedGeneration",
-            description="""If set, this represents the .metadata.generation that the pod condition was set based upon. This is an alpha field. Enable PodObservedGenerationTracking to be able to use this field.""",
+            description="""If set, this represents the .metadata.generation that the pod condition was set based upon.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None

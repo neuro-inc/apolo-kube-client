@@ -19,7 +19,7 @@ class V1BoundObjectReference(BaseConfiguredModel):
         str | None,
         Field(
             alias="apiVersion",
-            description="""API version of the referent.""",
+            description="""apiVersion is API version of the referent.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -27,17 +27,17 @@ class V1BoundObjectReference(BaseConfiguredModel):
     kind: Annotated[
         str | None,
         Field(
-            description="""Kind of the referent. Valid kinds are 'Pod' and 'Secret'.""",
+            description="""kind of the referent. Valid kinds are 'Pod', 'Secret', 'Node', 'ValidatingWebhookConfiguration', and 'MutatingWebhookConfiguration'.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
 
     name: Annotated[
         str | None,
-        Field(description="""Name of the referent.""", exclude_if=lambda v: v is None),
+        Field(description="""name of the referent.""", exclude_if=lambda v: v is None),
     ] = None
 
     uid: Annotated[
         str | None,
-        Field(description="""UID of the referent.""", exclude_if=lambda v: v is None),
+        Field(description="""uid of the referent.""", exclude_if=lambda v: v is None),
     ] = None

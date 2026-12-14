@@ -7,6 +7,7 @@ from .utils import _collection_if_none, _default_if_none
 from .v1_affinity import V1Affinity
 from .v1_container import V1Container
 from .v1_ephemeral_container import V1EphemeralContainer
+from .v1_eviction_responder import V1EvictionResponder
 from .v1_host_alias import V1HostAlias
 from .v1_local_object_reference import V1LocalObjectReference
 from .v1_pod_dns_config import V1PodDNSConfig
@@ -14,6 +15,7 @@ from .v1_pod_os import V1PodOS
 from .v1_pod_readiness_gate import V1PodReadinessGate
 from .v1_pod_resource_claim import V1PodResourceClaim
 from .v1_pod_scheduling_gate import V1PodSchedulingGate
+from .v1_pod_scheduling_group import V1PodSchedulingGroup
 from .v1_pod_security_context import V1PodSecurityContext
 from .v1_resource_requirements import V1ResourceRequirements
 from .v1_toleration import V1Toleration
@@ -101,6 +103,20 @@ class V1PodSpec(BaseConfiguredModel):
         BeforeValidator(_collection_if_none("[]")),
     ] = []
 
+    eviction_responders: Annotated[
+        list[V1EvictionResponder],
+        Field(
+            alias="evictionResponders",
+            description="""evictionResponders reference responders that react to Evictions based on EvictionRequests. Responders should observe and communicate through the Eviction Resource API to help with the graceful termination of a pod. The responders are selected sequentially, according to their specified priority.
+
+Responders should periodically report on an eviction progress by updating the .status.responders[].heartbeatTime field of the Eviction object. If this field is not updated within the heartbeat deadline defined by the Eviction API (currently 20 minutes), the eviction is passed over to the next responder with a lower priority. If there is no other responder, the last default imperative-eviction.k8s.io/evictor responder with a priority of 100 will evict the pod using the imperative Eviction API (pods/<name>/eviction subresource).
+
+The maximum length of the responders list is 10. Responders are not supported when the pod is part of a PodGroup (.spec.schedulingGroup is set). This field can only be set on creation and is immutable afterwards.""",
+            exclude_if=lambda v: v == [],
+        ),
+        BeforeValidator(_collection_if_none("[]")),
+    ] = []
+
     host_aliases: Annotated[
         list[V1HostAlias],
         Field(
@@ -142,7 +158,7 @@ class V1PodSpec(BaseConfiguredModel):
         bool | None,
         Field(
             alias="hostUsers",
-            description="""Use the host's user namespace. Optional: Default to true. If set to true or not present, the pod will be run in the host user namespace, useful for when the pod needs a feature only available to the host user namespace, such as loading a kernel module with CAP_SYS_MODULE. When set to false, a new userns is created for the pod. Setting false is useful for mitigating container breakout vulnerabilities even allowing users to run their containers as root without actually having root privileges on the host. This field is alpha-level and is only honored by servers that enable the UserNamespacesSupport feature.""",
+            description="""Use the host's user namespace. Optional: Default to true. If set to true or not present, the pod will be run in the host user namespace, useful for when the pod needs a feature only available to the host user namespace, such as loading a kernel module with CAP_SYS_MODULE. When set to false, a new userns is created for the pod. Setting false is useful for mitigating container breakout vulnerabilities even allowing users to run their containers as root without actually having root privileges on the host.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -161,7 +177,7 @@ class V1PodSpec(BaseConfiguredModel):
             alias="hostnameOverride",
             description="""HostnameOverride specifies an explicit override for the pod's hostname as perceived by the pod. This field only specifies the pod's hostname and does not affect its DNS records. When this field is set to a non-empty string: - It takes precedence over the values set in `hostname` and `subdomain`. - The Pod's hostname will be set to this value. - `setHostnameAsFQDN` must be nil or set to false. - `hostNetwork` must be set to false.
 
-This field must be a valid DNS subdomain as defined in RFC 1123 and contain at most 64 characters. Requires the HostnameOverride feature gate to be enabled.""",
+This field must be a valid DNS subdomain as defined in RFC 1123 and contain at most 64 characters.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -230,7 +246,7 @@ If the OS field is set to windows, following fields must be unset: - spec.hostPI
         str | None,
         Field(
             alias="preemptionPolicy",
-            description="""PreemptionPolicy is the Policy for preempting pods with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset.""",
+            description="""PreemptionPolicy is the Policy for preempting pods with lower priority. One of Never, PreemptLowerPriority. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. Defaults to PreemptLowerPriority if unset.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -268,7 +284,7 @@ If the OS field is set to windows, following fields must be unset: - spec.hostPI
             alias="resourceClaims",
             description="""ResourceClaims defines which ResourceClaims must be allocated and reserved before the Pod is allowed to start. The resources will be made available to those containers which consume them by name.
 
-This is an alpha field and requires enabling the DynamicResourceAllocation feature gate.
+This is a stable field but requires that the DynamicResourceAllocation feature gate is enabled.
 
 This field is immutable.""",
             exclude_if=lambda v: v == [],
@@ -327,6 +343,16 @@ SchedulingGates can only be set at pod creation time, and be removed only afterw
         ),
         BeforeValidator(_collection_if_none("[]")),
     ] = []
+
+    scheduling_group: Annotated[
+        V1PodSchedulingGroup,
+        Field(
+            alias="schedulingGroup",
+            description="""SchedulingGroup provides a reference to the immediate scheduling runtime grouping object that this Pod belongs to. This field is used by the scheduler to identify the group and apply the correct group scheduling policies. The association with a group also impacts other lifecycle aspects of a Pod that are relevant in a wider context of scheduling like preemption, resource attachment, etc. If not specified, the Pod is treated as a single unit in all of these aspects. The group object referenced by this field may not exist at the time the Pod is created. This field is immutable, but a group object with the same name may be recreated with different policies. Doing this during pod scheduling may result in the placement not conforming to the expected policies.""",
+            exclude_if=lambda v: not v.__pydantic_fields_set__,
+        ),
+        BeforeValidator(_default_if_none(V1PodSchedulingGroup)),
+    ] = V1PodSchedulingGroup()
 
     security_context: Annotated[
         V1PodSecurityContext,

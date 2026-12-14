@@ -20,7 +20,7 @@ class V1alpha1ParamRef(BaseConfiguredModel):
     name: Annotated[
         str | None,
         Field(
-            description="""`name` is the name of the resource being referenced.
+            description="""name is the name of the resource being referenced.
 
 `name` and `selector` are mutually exclusive properties. If one is set, the other must be unset.""",
             exclude_if=lambda v: v is None,
@@ -45,7 +45,7 @@ A per-namespace parameter may be used by specifying a namespace-scoped `paramKin
         str | None,
         Field(
             alias="parameterNotFoundAction",
-            description="""`parameterNotFoundAction` controls the behavior of the binding when the resource exists, and name or selector is valid, but there are no parameters matched by the binding. If the value is set to `Allow`, then no matched parameters will be treated as successful validation by the binding. If set to `Deny`, then no matched parameters will be subject to the `failurePolicy` of the policy.
+            description="""parameterNotFoundAction controls the behavior of the binding when the resource exists, and name or selector is valid, but there are no parameters matched by the binding. If the value is set to `Allow`, then no matched parameters will be treated as successful validation by the binding. If set to `Deny`, then no matched parameters will be subject to the `failurePolicy` of the policy.
 
 Allowed values are `Allow` or `Deny` Default to `Deny`""",
             exclude_if=lambda v: v is None,

@@ -22,7 +22,7 @@ class V1alpha1StorageVersionStatus(BaseConfiguredModel):
         str | None,
         Field(
             alias="commonEncodingVersion",
-            description="""If all API server instances agree on the same encoding storage version, then this field is set to that version. Otherwise this field is left empty. API servers should finish updating its storageVersionStatus entry before serving write operations, so that this field will be in sync with the reality.""",
+            description="""commonEncodingVersion is set to an encoding storage version if all API server instances share that same version. If they don't share one storage version, this field is left empty. API servers should finish updating its storageVersionStatus entry before serving write operations, so that this field will be in sync with the reality.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -30,7 +30,7 @@ class V1alpha1StorageVersionStatus(BaseConfiguredModel):
     conditions: Annotated[
         list[V1alpha1StorageVersionCondition],
         Field(
-            description="""The latest available observations of the storageVersion's state.""",
+            description="""conditions lists the latest available observations of the storageVersion's state.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),
@@ -40,7 +40,7 @@ class V1alpha1StorageVersionStatus(BaseConfiguredModel):
         list[V1alpha1ServerStorageVersion],
         Field(
             alias="storageVersions",
-            description="""The reported versions per API server instance.""",
+            description="""storageVersions lists the reported versions per API server instance.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),

@@ -40,7 +40,7 @@ class V1SelfSubjectReview(ResourceModel):
     metadata: Annotated[
         V1ObjectMeta,
         Field(
-            description="""Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata""",
+            description="""metadata is standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1ObjectMeta)),
@@ -49,7 +49,7 @@ class V1SelfSubjectReview(ResourceModel):
     status: Annotated[
         V1SelfSubjectReviewStatus,
         Field(
-            description="""Status is filled in by the server with the user attributes.""",
+            description="""status is filled in by the server with the user attributes.""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1SelfSubjectReviewStatus)),

@@ -41,19 +41,18 @@ class V1HorizontalPodAutoscaler(ResourceModel):
     metadata: Annotated[
         V1ObjectMeta,
         Field(
-            description="""Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata""",
+            description="""metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1ObjectMeta)),
     ] = V1ObjectMeta()
 
     spec: Annotated[
-        V1HorizontalPodAutoscalerSpec | None,
+        V1HorizontalPodAutoscalerSpec,
         Field(
-            description="""spec defines the behaviour of autoscaler. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status.""",
-            exclude_if=lambda v: v is None,
+            description="""spec defines the behaviour of autoscaler. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status."""
         ),
-    ] = None
+    ]
 
     status: Annotated[
         V1HorizontalPodAutoscalerStatus | None,

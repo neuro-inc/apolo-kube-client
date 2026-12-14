@@ -31,11 +31,8 @@ class V1ControllerRevision(ResourceModel):
 
     data: Annotated[
         JsonType,
-        Field(
-            description="""Data is the serialized representation of the state.""",
-            exclude_if=lambda v: v == {},
-        ),
-    ] = {}
+        Field(description="""Data is the serialized representation of the state."""),
+    ]
 
     kind: Annotated[
         str,
@@ -54,8 +51,9 @@ class V1ControllerRevision(ResourceModel):
     ] = V1ObjectMeta()
 
     revision: Annotated[
-        int,
+        int | None,
         Field(
-            description="""Revision indicates the revision of the state represented by Data."""
+            description="""Revision indicates the revision of the state represented by Data.""",
+            exclude_if=lambda v: v is None,
         ),
-    ]
+    ] = None

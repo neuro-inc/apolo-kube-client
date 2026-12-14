@@ -42,7 +42,7 @@ class V1ValidatingWebhookConfiguration(ResourceModel):
     metadata: Annotated[
         V1ObjectMeta,
         Field(
-            description="""Standard object metadata; More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata.""",
+            description="""metadata is the standard object metadata; More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata.""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1ObjectMeta)),
@@ -51,7 +51,7 @@ class V1ValidatingWebhookConfiguration(ResourceModel):
     webhooks: Annotated[
         list[V1ValidatingWebhook],
         Field(
-            description="""Webhooks is a list of webhooks and the affected resources and operations.""",
+            description="""webhooks is a list of webhooks and the affected resources and operations.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),

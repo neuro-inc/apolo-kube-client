@@ -37,6 +37,7 @@ from .v1_api_service_spec import V1APIServiceSpec
 from .v1_api_service_status import V1APIServiceStatus
 from .v1_api_versions import V1APIVersions
 from .v1_app_armor_profile import V1AppArmorProfile
+from .v1_apply_configuration import V1ApplyConfiguration
 from .v1_attached_volume import V1AttachedVolume
 from .v1_audit_annotation import V1AuditAnnotation
 from .v1_aws_elastic_block_store_volume_source import V1AWSElasticBlockStoreVolumeSource
@@ -66,7 +67,10 @@ from .v1_cluster_role import V1ClusterRole
 from .v1_cluster_role_binding import V1ClusterRoleBinding
 from .v1_cluster_role_binding_list import V1ClusterRoleBindingList
 from .v1_cluster_role_list import V1ClusterRoleList
+from .v1_cluster_trust_bundle import V1ClusterTrustBundle
+from .v1_cluster_trust_bundle_list import V1ClusterTrustBundleList
 from .v1_cluster_trust_bundle_projection import V1ClusterTrustBundleProjection
+from .v1_cluster_trust_bundle_spec import V1ClusterTrustBundleSpec
 from .v1_component_condition import V1ComponentCondition
 from .v1_component_status import V1ComponentStatus
 from .v1_component_status_list import V1ComponentStatusList
@@ -107,6 +111,7 @@ from .v1_csi_node import V1CSINode
 from .v1_csi_node_driver import V1CSINodeDriver
 from .v1_csi_node_list import V1CSINodeList
 from .v1_csi_node_spec import V1CSINodeSpec
+from .v1_csi_node_status import V1CSINodeStatus
 from .v1_csi_persistent_volume_source import V1CSIPersistentVolumeSource
 from .v1_csi_storage_capacity import V1CSIStorageCapacity
 from .v1_csi_storage_capacity_list import V1CSIStorageCapacityList
@@ -150,11 +155,17 @@ from .v1_device_class_list import V1DeviceClassList
 from .v1_device_class_spec import V1DeviceClassSpec
 from .v1_device_constraint import V1DeviceConstraint
 from .v1_device_counter_consumption import V1DeviceCounterConsumption
+from .v1_device_derived_attribute import V1DeviceDerivedAttribute
 from .v1_device_request import V1DeviceRequest
 from .v1_device_request_allocation_result import V1DeviceRequestAllocationResult
 from .v1_device_selector import V1DeviceSelector
 from .v1_device_sub_request import V1DeviceSubRequest
 from .v1_device_taint import V1DeviceTaint
+from .v1_device_taint_rule import V1DeviceTaintRule
+from .v1_device_taint_rule_list import V1DeviceTaintRuleList
+from .v1_device_taint_rule_spec import V1DeviceTaintRuleSpec
+from .v1_device_taint_rule_status import V1DeviceTaintRuleStatus
+from .v1_device_taint_selector import V1DeviceTaintSelector
 from .v1_device_toleration import V1DeviceToleration
 from .v1_downward_api_projection import V1DownwardAPIProjection
 from .v1_downward_api_volume_file import V1DownwardAPIVolumeFile
@@ -176,6 +187,7 @@ from .v1_ephemeral_container import V1EphemeralContainer
 from .v1_ephemeral_volume_source import V1EphemeralVolumeSource
 from .v1_event_source import V1EventSource
 from .v1_eviction import V1Eviction
+from .v1_eviction_responder import V1EvictionResponder
 from .v1_exact_device_request import V1ExactDeviceRequest
 from .v1_exec_action import V1ExecAction
 from .v1_exempt_priority_level_configuration import V1ExemptPriorityLevelConfiguration
@@ -200,6 +212,7 @@ from .v1_gce_persistent_disk_volume_source import V1GCEPersistentDiskVolumeSourc
 from .v1_git_repo_volume_source import V1GitRepoVolumeSource
 from .v1_glusterfs_persistent_volume_source import V1GlusterfsPersistentVolumeSource
 from .v1_glusterfs_volume_source import V1GlusterfsVolumeSource
+from .v1_group_resource import V1GroupResource
 from .v1_group_subject import V1GroupSubject
 from .v1_group_version_for_discovery import V1GroupVersionForDiscovery
 from .v1_grpc_action import V1GRPCAction
@@ -215,6 +228,7 @@ from .v1_http_header import V1HTTPHeader
 from .v1_http_ingress_path import V1HTTPIngressPath
 from .v1_http_ingress_rule_value import V1HTTPIngressRuleValue
 from .v1_image_volume_source import V1ImageVolumeSource
+from .v1_image_volume_status import V1ImageVolumeStatus
 from .v1_ingress import V1Ingress
 from .v1_ingress_backend import V1IngressBackend
 from .v1_ingress_class import V1IngressClass
@@ -239,9 +253,11 @@ from .v1_iscsi_volume_source import V1ISCSIVolumeSource
 from .v1_job import V1Job
 from .v1_job_condition import V1JobCondition
 from .v1_job_list import V1JobList
+from .v1_job_scheduling_configuration import V1JobSchedulingConfiguration
 from .v1_job_spec import V1JobSpec
 from .v1_job_status import V1JobStatus
 from .v1_job_template_spec import V1JobTemplateSpec
+from .v1_json_patch import V1JSONPatch
 from .v1_json_schema_props import V1JSONSchemaProps
 from .v1_key_to_path import V1KeyToPath
 from .v1_label_selector import V1LabelSelector
@@ -269,9 +285,20 @@ from .v1_managed_fields_entry import V1ManagedFieldsEntry
 from .v1_match_condition import V1MatchCondition
 from .v1_match_resources import V1MatchResources
 from .v1_modify_volume_status import V1ModifyVolumeStatus
+from .v1_mutating_admission_policy import V1MutatingAdmissionPolicy
+from .v1_mutating_admission_policy_binding import V1MutatingAdmissionPolicyBinding
+from .v1_mutating_admission_policy_binding_list import (
+    V1MutatingAdmissionPolicyBindingList,
+)
+from .v1_mutating_admission_policy_binding_spec import (
+    V1MutatingAdmissionPolicyBindingSpec,
+)
+from .v1_mutating_admission_policy_list import V1MutatingAdmissionPolicyList
+from .v1_mutating_admission_policy_spec import V1MutatingAdmissionPolicySpec
 from .v1_mutating_webhook import V1MutatingWebhook
 from .v1_mutating_webhook_configuration import V1MutatingWebhookConfiguration
 from .v1_mutating_webhook_configuration_list import V1MutatingWebhookConfigurationList
+from .v1_mutation import V1Mutation
 from .v1_named_rule_with_operations import V1NamedRuleWithOperations
 from .v1_namespace import V1Namespace
 from .v1_namespace_condition import V1NamespaceCondition
@@ -290,12 +317,21 @@ from .v1_nfs_volume_source import V1NFSVolumeSource
 from .v1_node import V1Node
 from .v1_node_address import V1NodeAddress
 from .v1_node_affinity import V1NodeAffinity
+from .v1_node_allocatable_mapped_resources import V1NodeAllocatableMappedResources
+from .v1_node_allocatable_mapping import V1NodeAllocatableMapping
+from .v1_node_allocatable_overhead import V1NodeAllocatableOverhead
+from .v1_node_allocatable_overhead_resources import V1NodeAllocatableOverheadResources
+from .v1_node_allocatable_resource import V1NodeAllocatableResource
+from .v1_node_allocatable_resource_claim_status import (
+    V1NodeAllocatableResourceClaimStatus,
+)
 from .v1_node_condition import V1NodeCondition
 from .v1_node_config_source import V1NodeConfigSource
 from .v1_node_config_status import V1NodeConfigStatus
 from .v1_node_daemon_endpoints import V1NodeDaemonEndpoints
 from .v1_node_features import V1NodeFeatures
 from .v1_node_list import V1NodeList
+from .v1_node_pod_preemption_policy import V1NodePodPreemptionPolicy
 from .v1_node_runtime_handler import V1NodeRuntimeHandler
 from .v1_node_runtime_handler_features import V1NodeRuntimeHandlerFeatures
 from .v1_node_selector import V1NodeSelector
@@ -336,6 +372,10 @@ from .v1_pod_affinity import V1PodAffinity
 from .v1_pod_affinity_term import V1PodAffinityTerm
 from .v1_pod_anti_affinity import V1PodAntiAffinity
 from .v1_pod_certificate_projection import V1PodCertificateProjection
+from .v1_pod_certificate_request import V1PodCertificateRequest
+from .v1_pod_certificate_request_list import V1PodCertificateRequestList
+from .v1_pod_certificate_request_spec import V1PodCertificateRequestSpec
+from .v1_pod_certificate_request_status import V1PodCertificateRequestStatus
 from .v1_pod_condition import V1PodCondition
 from .v1_pod_disruption_budget import V1PodDisruptionBudget
 from .v1_pod_disruption_budget_list import V1PodDisruptionBudgetList
@@ -359,12 +399,14 @@ from .v1_pod_readiness_gate import V1PodReadinessGate
 from .v1_pod_resource_claim import V1PodResourceClaim
 from .v1_pod_resource_claim_status import V1PodResourceClaimStatus
 from .v1_pod_scheduling_gate import V1PodSchedulingGate
+from .v1_pod_scheduling_group import V1PodSchedulingGroup
 from .v1_pod_security_context import V1PodSecurityContext
 from .v1_pod_spec import V1PodSpec
 from .v1_pod_status import V1PodStatus
 from .v1_pod_template import V1PodTemplate
 from .v1_pod_template_list import V1PodTemplateList
 from .v1_pod_template_spec import V1PodTemplateSpec
+from .v1_pod_volume_health import V1PodVolumeHealth
 from .v1_policy_rule import V1PolicyRule
 from .v1_policy_rules_with_subjects import V1PolicyRulesWithSubjects
 from .v1_port_status import V1PortStatus
@@ -473,6 +515,7 @@ from .v1_service_port import V1ServicePort
 from .v1_service_spec import V1ServiceSpec
 from .v1_service_status import V1ServiceStatus
 from .v1_session_affinity_config import V1SessionAffinityConfig
+from .v1_shard_info import V1ShardInfo
 from .v1_sleep_action import V1SleepAction
 from .v1_stateful_set import V1StatefulSet
 from .v1_stateful_set_condition import V1StatefulSetCondition
@@ -489,8 +532,14 @@ from .v1_status_cause import V1StatusCause
 from .v1_status_details import V1StatusDetails
 from .v1_storage_class import V1StorageClass
 from .v1_storage_class_list import V1StorageClassList
+from .v1_storage_health import V1StorageHealth
+from .v1_storage_health_condition import V1StorageHealthCondition
 from .v1_storage_os_persistent_volume_source import V1StorageOSPersistentVolumeSource
 from .v1_storage_os_volume_source import V1StorageOSVolumeSource
+from .v1_storage_version_migration import V1StorageVersionMigration
+from .v1_storage_version_migration_list import V1StorageVersionMigrationList
+from .v1_storage_version_migration_spec import V1StorageVersionMigrationSpec
+from .v1_storage_version_migration_status import V1StorageVersionMigrationStatus
 from .v1_subject_access_review import V1SubjectAccessReview
 from .v1_subject_access_review_spec import V1SubjectAccessReviewSpec
 from .v1_subject_access_review_status import V1SubjectAccessReviewStatus
@@ -544,12 +593,15 @@ from .v1_volume_attributes_class import V1VolumeAttributesClass
 from .v1_volume_attributes_class_list import V1VolumeAttributesClassList
 from .v1_volume_device import V1VolumeDevice
 from .v1_volume_error import V1VolumeError
+from .v1_volume_health_condition import V1VolumeHealthCondition
+from .v1_volume_health_status import V1VolumeHealthStatus
 from .v1_volume_mount import V1VolumeMount
 from .v1_volume_mount_status import V1VolumeMountStatus
 from .v1_volume_node_affinity import V1VolumeNodeAffinity
 from .v1_volume_node_resources import V1VolumeNodeResources
 from .v1_volume_projection import V1VolumeProjection
 from .v1_volume_resource_requirements import V1VolumeResourceRequirements
+from .v1_volume_status import V1VolumeStatus
 from .v1_vsphere_virtual_disk_volume_source import V1VsphereVirtualDiskVolumeSource
 from .v1_watch_event import V1WatchEvent
 from .v1_webhook_conversion import V1WebhookConversion
@@ -559,6 +611,18 @@ from .v1alpha1_apply_configuration import V1alpha1ApplyConfiguration
 from .v1alpha1_cluster_trust_bundle import V1alpha1ClusterTrustBundle
 from .v1alpha1_cluster_trust_bundle_list import V1alpha1ClusterTrustBundleList
 from .v1alpha1_cluster_trust_bundle_spec import V1alpha1ClusterTrustBundleSpec
+from .v1alpha1_eviction import V1alpha1Eviction
+from .v1alpha1_eviction_list import V1alpha1EvictionList
+from .v1alpha1_eviction_pod_reference import V1alpha1EvictionPodReference
+from .v1alpha1_eviction_request import V1alpha1EvictionRequest
+from .v1alpha1_eviction_request_list import V1alpha1EvictionRequestList
+from .v1alpha1_eviction_request_pod_reference import V1alpha1EvictionRequestPodReference
+from .v1alpha1_eviction_request_spec import V1alpha1EvictionRequestSpec
+from .v1alpha1_eviction_request_status import V1alpha1EvictionRequestStatus
+from .v1alpha1_eviction_request_target import V1alpha1EvictionRequestTarget
+from .v1alpha1_eviction_spec import V1alpha1EvictionSpec
+from .v1alpha1_eviction_status import V1alpha1EvictionStatus
+from .v1alpha1_eviction_target import V1alpha1EvictionTarget
 from .v1alpha1_group_version_resource import V1alpha1GroupVersionResource
 from .v1alpha1_json_patch import V1alpha1JSONPatch
 from .v1alpha1_match_condition import V1alpha1MatchCondition
@@ -584,6 +648,8 @@ from .v1alpha1_pod_certificate_request import V1alpha1PodCertificateRequest
 from .v1alpha1_pod_certificate_request_list import V1alpha1PodCertificateRequestList
 from .v1alpha1_pod_certificate_request_spec import V1alpha1PodCertificateRequestSpec
 from .v1alpha1_pod_certificate_request_status import V1alpha1PodCertificateRequestStatus
+from .v1alpha1_requester import V1alpha1Requester
+from .v1alpha1_responder_status import V1alpha1ResponderStatus
 from .v1alpha1_server_storage_version import V1alpha1ServerStorageVersion
 from .v1alpha1_storage_version import V1alpha1StorageVersion
 from .v1alpha1_storage_version_condition import V1alpha1StorageVersionCondition
@@ -595,6 +661,7 @@ from .v1alpha1_storage_version_migration_status import (
     V1alpha1StorageVersionMigrationStatus,
 )
 from .v1alpha1_storage_version_status import V1alpha1StorageVersionStatus
+from .v1alpha1_target_responder import V1alpha1TargetResponder
 from .v1alpha1_variable import V1alpha1Variable
 from .v1alpha1_volume_attributes_class import V1alpha1VolumeAttributesClass
 from .v1alpha1_volume_attributes_class_list import V1alpha1VolumeAttributesClassList
@@ -602,12 +669,78 @@ from .v1alpha2_lease_candidate import V1alpha2LeaseCandidate
 from .v1alpha2_lease_candidate_list import V1alpha2LeaseCandidateList
 from .v1alpha2_lease_candidate_spec import V1alpha2LeaseCandidateSpec
 from .v1alpha3_cel_device_selector import V1alpha3CELDeviceSelector
+from .v1alpha3_composite_disruption_mode import V1alpha3CompositeDisruptionMode
+from .v1alpha3_composite_gang_scheduling_policy import (
+    V1alpha3CompositeGangSchedulingPolicy,
+)
+from .v1alpha3_composite_pod_group import V1alpha3CompositePodGroup
+from .v1alpha3_composite_pod_group_list import V1alpha3CompositePodGroupList
+from .v1alpha3_composite_pod_group_scheduling_constraints import (
+    V1alpha3CompositePodGroupSchedulingConstraints,
+)
+from .v1alpha3_composite_pod_group_scheduling_policy import (
+    V1alpha3CompositePodGroupSchedulingPolicy,
+)
+from .v1alpha3_composite_pod_group_spec import V1alpha3CompositePodGroupSpec
+from .v1alpha3_composite_pod_group_status import V1alpha3CompositePodGroupStatus
+from .v1alpha3_composite_pod_group_template import V1alpha3CompositePodGroupTemplate
 from .v1alpha3_device_selector import V1alpha3DeviceSelector
 from .v1alpha3_device_taint import V1alpha3DeviceTaint
 from .v1alpha3_device_taint_rule import V1alpha3DeviceTaintRule
 from .v1alpha3_device_taint_rule_list import V1alpha3DeviceTaintRuleList
 from .v1alpha3_device_taint_rule_spec import V1alpha3DeviceTaintRuleSpec
+from .v1alpha3_device_taint_rule_status import V1alpha3DeviceTaintRuleStatus
 from .v1alpha3_device_taint_selector import V1alpha3DeviceTaintSelector
+from .v1alpha3_disruption_mode import V1alpha3DisruptionMode
+from .v1alpha3_gang_scheduling_policy import V1alpha3GangSchedulingPolicy
+from .v1alpha3_partition_type_status import V1alpha3PartitionTypeStatus
+from .v1alpha3_pod_group import V1alpha3PodGroup
+from .v1alpha3_pod_group_list import V1alpha3PodGroupList
+from .v1alpha3_pod_group_resource_claim import V1alpha3PodGroupResourceClaim
+from .v1alpha3_pod_group_resource_claim_status import (
+    V1alpha3PodGroupResourceClaimStatus,
+)
+from .v1alpha3_pod_group_scheduling_constraints import (
+    V1alpha3PodGroupSchedulingConstraints,
+)
+from .v1alpha3_pod_group_scheduling_policy import V1alpha3PodGroupSchedulingPolicy
+from .v1alpha3_pod_group_spec import V1alpha3PodGroupSpec
+from .v1alpha3_pod_group_status import V1alpha3PodGroupStatus
+from .v1alpha3_pod_group_template import V1alpha3PodGroupTemplate
+from .v1alpha3_pool_status import V1alpha3PoolStatus
+from .v1alpha3_resource_pool_status_request import V1alpha3ResourcePoolStatusRequest
+from .v1alpha3_resource_pool_status_request_list import (
+    V1alpha3ResourcePoolStatusRequestList,
+)
+from .v1alpha3_resource_pool_status_request_spec import (
+    V1alpha3ResourcePoolStatusRequestSpec,
+)
+from .v1alpha3_resource_pool_status_request_status import (
+    V1alpha3ResourcePoolStatusRequestStatus,
+)
+from .v1alpha3_shareable_capacity_status import V1alpha3ShareableCapacityStatus
+from .v1alpha3_shareable_summary_status import V1alpha3ShareableSummaryStatus
+from .v1alpha3_topology_constraint import V1alpha3TopologyConstraint
+from .v1alpha3_typed_local_object_reference import V1alpha3TypedLocalObjectReference
+from .v1alpha3_workload import V1alpha3Workload
+from .v1alpha3_workload_list import V1alpha3WorkloadList
+from .v1alpha3_workload_pod_group_disruption_mode import (
+    V1alpha3WorkloadPodGroupDisruptionMode,
+)
+from .v1alpha3_workload_pod_group_gang_scheduling_policy import (
+    V1alpha3WorkloadPodGroupGangSchedulingPolicy,
+)
+from .v1alpha3_workload_pod_group_resource_claim import (
+    V1alpha3WorkloadPodGroupResourceClaim,
+)
+from .v1alpha3_workload_pod_group_scheduling_constraints import (
+    V1alpha3WorkloadPodGroupSchedulingConstraints,
+)
+from .v1alpha3_workload_pod_group_scheduling_policy import (
+    V1alpha3WorkloadPodGroupSchedulingPolicy,
+)
+from .v1alpha3_workload_reference import V1alpha3WorkloadReference
+from .v1alpha3_workload_spec import V1alpha3WorkloadSpec
 from .v1beta1_allocated_device_status import V1beta1AllocatedDeviceStatus
 from .v1beta1_allocation_result import V1beta1AllocationResult
 from .v1beta1_apply_configuration import V1beta1ApplyConfiguration
@@ -619,6 +752,17 @@ from .v1beta1_cel_device_selector import V1beta1CELDeviceSelector
 from .v1beta1_cluster_trust_bundle import V1beta1ClusterTrustBundle
 from .v1beta1_cluster_trust_bundle_list import V1beta1ClusterTrustBundleList
 from .v1beta1_cluster_trust_bundle_spec import V1beta1ClusterTrustBundleSpec
+from .v1beta1_composite_disruption_mode import V1beta1CompositeDisruptionMode
+from .v1beta1_composite_gang_scheduling_policy import (
+    V1beta1CompositeGangSchedulingPolicy,
+)
+from .v1beta1_composite_pod_group_scheduling_constraints import (
+    V1beta1CompositePodGroupSchedulingConstraints,
+)
+from .v1beta1_composite_pod_group_scheduling_policy import (
+    V1beta1CompositePodGroupSchedulingPolicy,
+)
+from .v1beta1_composite_pod_group_template import V1beta1CompositePodGroupTemplate
 from .v1beta1_counter import V1beta1Counter
 from .v1beta1_counter_set import V1beta1CounterSet
 from .v1beta1_device import V1beta1Device
@@ -636,6 +780,7 @@ from .v1beta1_device_class_list import V1beta1DeviceClassList
 from .v1beta1_device_class_spec import V1beta1DeviceClassSpec
 from .v1beta1_device_constraint import V1beta1DeviceConstraint
 from .v1beta1_device_counter_consumption import V1beta1DeviceCounterConsumption
+from .v1beta1_device_derived_attribute import V1beta1DeviceDerivedAttribute
 from .v1beta1_device_request import V1beta1DeviceRequest
 from .v1beta1_device_request_allocation_result import (
     V1beta1DeviceRequestAllocationResult,
@@ -644,6 +789,8 @@ from .v1beta1_device_selector import V1beta1DeviceSelector
 from .v1beta1_device_sub_request import V1beta1DeviceSubRequest
 from .v1beta1_device_taint import V1beta1DeviceTaint
 from .v1beta1_device_toleration import V1beta1DeviceToleration
+from .v1beta1_disruption_mode import V1beta1DisruptionMode
+from .v1beta1_gang_scheduling_policy import V1beta1GangSchedulingPolicy
 from .v1beta1_ip_address import V1beta1IPAddress
 from .v1beta1_ip_address_list import V1beta1IPAddressList
 from .v1beta1_ip_address_spec import V1beta1IPAddressSpec
@@ -668,10 +815,28 @@ from .v1beta1_mutating_admission_policy_spec import V1beta1MutatingAdmissionPoli
 from .v1beta1_mutation import V1beta1Mutation
 from .v1beta1_named_rule_with_operations import V1beta1NamedRuleWithOperations
 from .v1beta1_network_device_data import V1beta1NetworkDeviceData
+from .v1beta1_node_allocatable_mapping import V1beta1NodeAllocatableMapping
+from .v1beta1_node_allocatable_overhead import V1beta1NodeAllocatableOverhead
+from .v1beta1_node_allocatable_resource import V1beta1NodeAllocatableResource
 from .v1beta1_opaque_device_configuration import V1beta1OpaqueDeviceConfiguration
 from .v1beta1_param_kind import V1beta1ParamKind
 from .v1beta1_param_ref import V1beta1ParamRef
 from .v1beta1_parent_reference import V1beta1ParentReference
+from .v1beta1_pod_certificate_request import V1beta1PodCertificateRequest
+from .v1beta1_pod_certificate_request_list import V1beta1PodCertificateRequestList
+from .v1beta1_pod_certificate_request_spec import V1beta1PodCertificateRequestSpec
+from .v1beta1_pod_certificate_request_status import V1beta1PodCertificateRequestStatus
+from .v1beta1_pod_group import V1beta1PodGroup
+from .v1beta1_pod_group_list import V1beta1PodGroupList
+from .v1beta1_pod_group_resource_claim import V1beta1PodGroupResourceClaim
+from .v1beta1_pod_group_resource_claim_status import V1beta1PodGroupResourceClaimStatus
+from .v1beta1_pod_group_scheduling_constraints import (
+    V1beta1PodGroupSchedulingConstraints,
+)
+from .v1beta1_pod_group_scheduling_policy import V1beta1PodGroupSchedulingPolicy
+from .v1beta1_pod_group_spec import V1beta1PodGroupSpec
+from .v1beta1_pod_group_status import V1beta1PodGroupStatus
+from .v1beta1_pod_group_template import V1beta1PodGroupTemplate
 from .v1beta1_resource_claim import V1beta1ResourceClaim
 from .v1beta1_resource_claim_consumer_reference import (
     V1beta1ResourceClaimConsumerReference,
@@ -690,9 +855,21 @@ from .v1beta1_service_cidr import V1beta1ServiceCIDR
 from .v1beta1_service_cidr_list import V1beta1ServiceCIDRList
 from .v1beta1_service_cidr_spec import V1beta1ServiceCIDRSpec
 from .v1beta1_service_cidr_status import V1beta1ServiceCIDRStatus
+from .v1beta1_storage_version_migration import V1beta1StorageVersionMigration
+from .v1beta1_storage_version_migration_list import V1beta1StorageVersionMigrationList
+from .v1beta1_storage_version_migration_spec import V1beta1StorageVersionMigrationSpec
+from .v1beta1_storage_version_migration_status import (
+    V1beta1StorageVersionMigrationStatus,
+)
+from .v1beta1_topology_constraint import V1beta1TopologyConstraint
+from .v1beta1_typed_local_object_reference import V1beta1TypedLocalObjectReference
 from .v1beta1_variable import V1beta1Variable
 from .v1beta1_volume_attributes_class import V1beta1VolumeAttributesClass
 from .v1beta1_volume_attributes_class_list import V1beta1VolumeAttributesClassList
+from .v1beta1_workload import V1beta1Workload
+from .v1beta1_workload_list import V1beta1WorkloadList
+from .v1beta1_workload_reference import V1beta1WorkloadReference
+from .v1beta1_workload_spec import V1beta1WorkloadSpec
 from .v1beta2_allocated_device_status import V1beta2AllocatedDeviceStatus
 from .v1beta2_allocation_result import V1beta2AllocationResult
 from .v1beta2_capacity_request_policy import V1beta2CapacityRequestPolicy
@@ -716,6 +893,7 @@ from .v1beta2_device_class_list import V1beta2DeviceClassList
 from .v1beta2_device_class_spec import V1beta2DeviceClassSpec
 from .v1beta2_device_constraint import V1beta2DeviceConstraint
 from .v1beta2_device_counter_consumption import V1beta2DeviceCounterConsumption
+from .v1beta2_device_derived_attribute import V1beta2DeviceDerivedAttribute
 from .v1beta2_device_request import V1beta2DeviceRequest
 from .v1beta2_device_request_allocation_result import (
     V1beta2DeviceRequestAllocationResult,
@@ -723,9 +901,17 @@ from .v1beta2_device_request_allocation_result import (
 from .v1beta2_device_selector import V1beta2DeviceSelector
 from .v1beta2_device_sub_request import V1beta2DeviceSubRequest
 from .v1beta2_device_taint import V1beta2DeviceTaint
+from .v1beta2_device_taint_rule import V1beta2DeviceTaintRule
+from .v1beta2_device_taint_rule_list import V1beta2DeviceTaintRuleList
+from .v1beta2_device_taint_rule_spec import V1beta2DeviceTaintRuleSpec
+from .v1beta2_device_taint_rule_status import V1beta2DeviceTaintRuleStatus
+from .v1beta2_device_taint_selector import V1beta2DeviceTaintSelector
 from .v1beta2_device_toleration import V1beta2DeviceToleration
 from .v1beta2_exact_device_request import V1beta2ExactDeviceRequest
 from .v1beta2_network_device_data import V1beta2NetworkDeviceData
+from .v1beta2_node_allocatable_mapping import V1beta2NodeAllocatableMapping
+from .v1beta2_node_allocatable_overhead import V1beta2NodeAllocatableOverhead
+from .v1beta2_node_allocatable_resource import V1beta2NodeAllocatableResource
 from .v1beta2_opaque_device_configuration import V1beta2OpaqueDeviceConfiguration
 from .v1beta2_resource_claim import V1beta2ResourceClaim
 from .v1beta2_resource_claim_consumer_reference import (
@@ -807,6 +993,7 @@ __all__ = (
     "V1AllocatedDeviceStatus",
     "V1AllocationResult",
     "V1AppArmorProfile",
+    "V1ApplyConfiguration",
     "V1AttachedVolume",
     "V1AuditAnnotation",
     "V1AzureDiskVolumeSource",
@@ -822,6 +1009,7 @@ __all__ = (
     "V1CSINodeDriver",
     "V1CSINodeList",
     "V1CSINodeSpec",
+    "V1CSINodeStatus",
     "V1CSIPersistentVolumeSource",
     "V1CSIStorageCapacity",
     "V1CSIStorageCapacityList",
@@ -844,7 +1032,10 @@ __all__ = (
     "V1ClusterRoleBinding",
     "V1ClusterRoleBindingList",
     "V1ClusterRoleList",
+    "V1ClusterTrustBundle",
+    "V1ClusterTrustBundleList",
     "V1ClusterTrustBundleProjection",
+    "V1ClusterTrustBundleSpec",
     "V1ComponentCondition",
     "V1ComponentStatus",
     "V1ComponentStatusList",
@@ -917,11 +1108,17 @@ __all__ = (
     "V1DeviceClassSpec",
     "V1DeviceConstraint",
     "V1DeviceCounterConsumption",
+    "V1DeviceDerivedAttribute",
     "V1DeviceRequest",
     "V1DeviceRequestAllocationResult",
     "V1DeviceSelector",
     "V1DeviceSubRequest",
     "V1DeviceTaint",
+    "V1DeviceTaintRule",
+    "V1DeviceTaintRuleList",
+    "V1DeviceTaintRuleSpec",
+    "V1DeviceTaintRuleStatus",
+    "V1DeviceTaintSelector",
     "V1DeviceToleration",
     "V1DownwardAPIProjection",
     "V1DownwardAPIVolumeFile",
@@ -943,6 +1140,7 @@ __all__ = (
     "V1EphemeralVolumeSource",
     "V1EventSource",
     "V1Eviction",
+    "V1EvictionResponder",
     "V1ExactDeviceRequest",
     "V1ExecAction",
     "V1ExemptPriorityLevelConfiguration",
@@ -968,6 +1166,7 @@ __all__ = (
     "V1GitRepoVolumeSource",
     "V1GlusterfsPersistentVolumeSource",
     "V1GlusterfsVolumeSource",
+    "V1GroupResource",
     "V1GroupSubject",
     "V1GroupVersionForDiscovery",
     "V1HTTPGetAction",
@@ -988,6 +1187,7 @@ __all__ = (
     "V1ISCSIPersistentVolumeSource",
     "V1ISCSIVolumeSource",
     "V1ImageVolumeSource",
+    "V1ImageVolumeStatus",
     "V1Ingress",
     "V1IngressBackend",
     "V1IngressClass",
@@ -1003,10 +1203,12 @@ __all__ = (
     "V1IngressSpec",
     "V1IngressStatus",
     "V1IngressTLS",
+    "V1JSONPatch",
     "V1JSONSchemaProps",
     "V1Job",
     "V1JobCondition",
     "V1JobList",
+    "V1JobSchedulingConfiguration",
     "V1JobSpec",
     "V1JobStatus",
     "V1JobTemplateSpec",
@@ -1036,9 +1238,16 @@ __all__ = (
     "V1MatchCondition",
     "V1MatchResources",
     "V1ModifyVolumeStatus",
+    "V1MutatingAdmissionPolicy",
+    "V1MutatingAdmissionPolicyBinding",
+    "V1MutatingAdmissionPolicyBindingList",
+    "V1MutatingAdmissionPolicyBindingSpec",
+    "V1MutatingAdmissionPolicyList",
+    "V1MutatingAdmissionPolicySpec",
     "V1MutatingWebhook",
     "V1MutatingWebhookConfiguration",
     "V1MutatingWebhookConfigurationList",
+    "V1Mutation",
     "V1NFSVolumeSource",
     "V1NamedRuleWithOperations",
     "V1Namespace",
@@ -1057,12 +1266,19 @@ __all__ = (
     "V1Node",
     "V1NodeAddress",
     "V1NodeAffinity",
+    "V1NodeAllocatableMappedResources",
+    "V1NodeAllocatableMapping",
+    "V1NodeAllocatableOverhead",
+    "V1NodeAllocatableOverheadResources",
+    "V1NodeAllocatableResource",
+    "V1NodeAllocatableResourceClaimStatus",
     "V1NodeCondition",
     "V1NodeConfigSource",
     "V1NodeConfigStatus",
     "V1NodeDaemonEndpoints",
     "V1NodeFeatures",
     "V1NodeList",
+    "V1NodePodPreemptionPolicy",
     "V1NodeRuntimeHandler",
     "V1NodeRuntimeHandlerFeatures",
     "V1NodeSelector",
@@ -1101,6 +1317,10 @@ __all__ = (
     "V1PodAffinityTerm",
     "V1PodAntiAffinity",
     "V1PodCertificateProjection",
+    "V1PodCertificateRequest",
+    "V1PodCertificateRequestList",
+    "V1PodCertificateRequestSpec",
+    "V1PodCertificateRequestStatus",
     "V1PodCondition",
     "V1PodDNSConfig",
     "V1PodDNSConfigOption",
@@ -1120,12 +1340,14 @@ __all__ = (
     "V1PodResourceClaim",
     "V1PodResourceClaimStatus",
     "V1PodSchedulingGate",
+    "V1PodSchedulingGroup",
     "V1PodSecurityContext",
     "V1PodSpec",
     "V1PodStatus",
     "V1PodTemplate",
     "V1PodTemplateList",
     "V1PodTemplateSpec",
+    "V1PodVolumeHealth",
     "V1PolicyRule",
     "V1PolicyRulesWithSubjects",
     "V1PortStatus",
@@ -1230,6 +1452,7 @@ __all__ = (
     "V1ServiceSpec",
     "V1ServiceStatus",
     "V1SessionAffinityConfig",
+    "V1ShardInfo",
     "V1SleepAction",
     "V1StatefulSet",
     "V1StatefulSetCondition",
@@ -1244,8 +1467,14 @@ __all__ = (
     "V1StatusDetails",
     "V1StorageClass",
     "V1StorageClassList",
+    "V1StorageHealth",
+    "V1StorageHealthCondition",
     "V1StorageOSPersistentVolumeSource",
     "V1StorageOSVolumeSource",
+    "V1StorageVersionMigration",
+    "V1StorageVersionMigrationList",
+    "V1StorageVersionMigrationSpec",
+    "V1StorageVersionMigrationStatus",
     "V1SubjectAccessReview",
     "V1SubjectAccessReviewSpec",
     "V1SubjectAccessReviewStatus",
@@ -1293,12 +1522,15 @@ __all__ = (
     "V1VolumeAttributesClassList",
     "V1VolumeDevice",
     "V1VolumeError",
+    "V1VolumeHealthCondition",
+    "V1VolumeHealthStatus",
     "V1VolumeMount",
     "V1VolumeMountStatus",
     "V1VolumeNodeAffinity",
     "V1VolumeNodeResources",
     "V1VolumeProjection",
     "V1VolumeResourceRequirements",
+    "V1VolumeStatus",
     "V1VsphereVirtualDiskVolumeSource",
     "V1WatchEvent",
     "V1WebhookConversion",
@@ -1308,6 +1540,18 @@ __all__ = (
     "V1alpha1ClusterTrustBundle",
     "V1alpha1ClusterTrustBundleList",
     "V1alpha1ClusterTrustBundleSpec",
+    "V1alpha1Eviction",
+    "V1alpha1EvictionList",
+    "V1alpha1EvictionPodReference",
+    "V1alpha1EvictionRequest",
+    "V1alpha1EvictionRequestList",
+    "V1alpha1EvictionRequestPodReference",
+    "V1alpha1EvictionRequestSpec",
+    "V1alpha1EvictionRequestStatus",
+    "V1alpha1EvictionRequestTarget",
+    "V1alpha1EvictionSpec",
+    "V1alpha1EvictionStatus",
+    "V1alpha1EvictionTarget",
     "V1alpha1GroupVersionResource",
     "V1alpha1JSONPatch",
     "V1alpha1MatchCondition",
@@ -1327,6 +1571,8 @@ __all__ = (
     "V1alpha1PodCertificateRequestList",
     "V1alpha1PodCertificateRequestSpec",
     "V1alpha1PodCertificateRequestStatus",
+    "V1alpha1Requester",
+    "V1alpha1ResponderStatus",
     "V1alpha1ServerStorageVersion",
     "V1alpha1StorageVersion",
     "V1alpha1StorageVersionCondition",
@@ -1336,6 +1582,7 @@ __all__ = (
     "V1alpha1StorageVersionMigrationSpec",
     "V1alpha1StorageVersionMigrationStatus",
     "V1alpha1StorageVersionStatus",
+    "V1alpha1TargetResponder",
     "V1alpha1Variable",
     "V1alpha1VolumeAttributesClass",
     "V1alpha1VolumeAttributesClassList",
@@ -1343,12 +1590,52 @@ __all__ = (
     "V1alpha2LeaseCandidateList",
     "V1alpha2LeaseCandidateSpec",
     "V1alpha3CELDeviceSelector",
+    "V1alpha3CompositeDisruptionMode",
+    "V1alpha3CompositeGangSchedulingPolicy",
+    "V1alpha3CompositePodGroup",
+    "V1alpha3CompositePodGroupList",
+    "V1alpha3CompositePodGroupSchedulingConstraints",
+    "V1alpha3CompositePodGroupSchedulingPolicy",
+    "V1alpha3CompositePodGroupSpec",
+    "V1alpha3CompositePodGroupStatus",
+    "V1alpha3CompositePodGroupTemplate",
     "V1alpha3DeviceSelector",
     "V1alpha3DeviceTaint",
     "V1alpha3DeviceTaintRule",
     "V1alpha3DeviceTaintRuleList",
     "V1alpha3DeviceTaintRuleSpec",
+    "V1alpha3DeviceTaintRuleStatus",
     "V1alpha3DeviceTaintSelector",
+    "V1alpha3DisruptionMode",
+    "V1alpha3GangSchedulingPolicy",
+    "V1alpha3PartitionTypeStatus",
+    "V1alpha3PodGroup",
+    "V1alpha3PodGroupList",
+    "V1alpha3PodGroupResourceClaim",
+    "V1alpha3PodGroupResourceClaimStatus",
+    "V1alpha3PodGroupSchedulingConstraints",
+    "V1alpha3PodGroupSchedulingPolicy",
+    "V1alpha3PodGroupSpec",
+    "V1alpha3PodGroupStatus",
+    "V1alpha3PodGroupTemplate",
+    "V1alpha3PoolStatus",
+    "V1alpha3ResourcePoolStatusRequest",
+    "V1alpha3ResourcePoolStatusRequestList",
+    "V1alpha3ResourcePoolStatusRequestSpec",
+    "V1alpha3ResourcePoolStatusRequestStatus",
+    "V1alpha3ShareableCapacityStatus",
+    "V1alpha3ShareableSummaryStatus",
+    "V1alpha3TopologyConstraint",
+    "V1alpha3TypedLocalObjectReference",
+    "V1alpha3Workload",
+    "V1alpha3WorkloadList",
+    "V1alpha3WorkloadPodGroupDisruptionMode",
+    "V1alpha3WorkloadPodGroupGangSchedulingPolicy",
+    "V1alpha3WorkloadPodGroupResourceClaim",
+    "V1alpha3WorkloadPodGroupSchedulingConstraints",
+    "V1alpha3WorkloadPodGroupSchedulingPolicy",
+    "V1alpha3WorkloadReference",
+    "V1alpha3WorkloadSpec",
     "V1beta1AllocatedDeviceStatus",
     "V1beta1AllocationResult",
     "V1beta1ApplyConfiguration",
@@ -1360,6 +1647,11 @@ __all__ = (
     "V1beta1ClusterTrustBundle",
     "V1beta1ClusterTrustBundleList",
     "V1beta1ClusterTrustBundleSpec",
+    "V1beta1CompositeDisruptionMode",
+    "V1beta1CompositeGangSchedulingPolicy",
+    "V1beta1CompositePodGroupSchedulingConstraints",
+    "V1beta1CompositePodGroupSchedulingPolicy",
+    "V1beta1CompositePodGroupTemplate",
     "V1beta1Counter",
     "V1beta1CounterSet",
     "V1beta1Device",
@@ -1375,12 +1667,15 @@ __all__ = (
     "V1beta1DeviceClassSpec",
     "V1beta1DeviceConstraint",
     "V1beta1DeviceCounterConsumption",
+    "V1beta1DeviceDerivedAttribute",
     "V1beta1DeviceRequest",
     "V1beta1DeviceRequestAllocationResult",
     "V1beta1DeviceSelector",
     "V1beta1DeviceSubRequest",
     "V1beta1DeviceTaint",
     "V1beta1DeviceToleration",
+    "V1beta1DisruptionMode",
+    "V1beta1GangSchedulingPolicy",
     "V1beta1IPAddress",
     "V1beta1IPAddressList",
     "V1beta1IPAddressSpec",
@@ -1399,10 +1694,26 @@ __all__ = (
     "V1beta1Mutation",
     "V1beta1NamedRuleWithOperations",
     "V1beta1NetworkDeviceData",
+    "V1beta1NodeAllocatableMapping",
+    "V1beta1NodeAllocatableOverhead",
+    "V1beta1NodeAllocatableResource",
     "V1beta1OpaqueDeviceConfiguration",
     "V1beta1ParamKind",
     "V1beta1ParamRef",
     "V1beta1ParentReference",
+    "V1beta1PodCertificateRequest",
+    "V1beta1PodCertificateRequestList",
+    "V1beta1PodCertificateRequestSpec",
+    "V1beta1PodCertificateRequestStatus",
+    "V1beta1PodGroup",
+    "V1beta1PodGroupList",
+    "V1beta1PodGroupResourceClaim",
+    "V1beta1PodGroupResourceClaimStatus",
+    "V1beta1PodGroupSchedulingConstraints",
+    "V1beta1PodGroupSchedulingPolicy",
+    "V1beta1PodGroupSpec",
+    "V1beta1PodGroupStatus",
+    "V1beta1PodGroupTemplate",
     "V1beta1ResourceClaim",
     "V1beta1ResourceClaimConsumerReference",
     "V1beta1ResourceClaimList",
@@ -1419,9 +1730,19 @@ __all__ = (
     "V1beta1ServiceCIDRList",
     "V1beta1ServiceCIDRSpec",
     "V1beta1ServiceCIDRStatus",
+    "V1beta1StorageVersionMigration",
+    "V1beta1StorageVersionMigrationList",
+    "V1beta1StorageVersionMigrationSpec",
+    "V1beta1StorageVersionMigrationStatus",
+    "V1beta1TopologyConstraint",
+    "V1beta1TypedLocalObjectReference",
     "V1beta1Variable",
     "V1beta1VolumeAttributesClass",
     "V1beta1VolumeAttributesClassList",
+    "V1beta1Workload",
+    "V1beta1WorkloadList",
+    "V1beta1WorkloadReference",
+    "V1beta1WorkloadSpec",
     "V1beta2AllocatedDeviceStatus",
     "V1beta2AllocationResult",
     "V1beta2CELDeviceSelector",
@@ -1443,14 +1764,23 @@ __all__ = (
     "V1beta2DeviceClassSpec",
     "V1beta2DeviceConstraint",
     "V1beta2DeviceCounterConsumption",
+    "V1beta2DeviceDerivedAttribute",
     "V1beta2DeviceRequest",
     "V1beta2DeviceRequestAllocationResult",
     "V1beta2DeviceSelector",
     "V1beta2DeviceSubRequest",
     "V1beta2DeviceTaint",
+    "V1beta2DeviceTaintRule",
+    "V1beta2DeviceTaintRuleList",
+    "V1beta2DeviceTaintRuleSpec",
+    "V1beta2DeviceTaintRuleStatus",
+    "V1beta2DeviceTaintSelector",
     "V1beta2DeviceToleration",
     "V1beta2ExactDeviceRequest",
     "V1beta2NetworkDeviceData",
+    "V1beta2NodeAllocatableMapping",
+    "V1beta2NodeAllocatableOverhead",
+    "V1beta2NodeAllocatableResource",
     "V1beta2OpaqueDeviceConfiguration",
     "V1beta2ResourceClaim",
     "V1beta2ResourceClaimConsumerReference",

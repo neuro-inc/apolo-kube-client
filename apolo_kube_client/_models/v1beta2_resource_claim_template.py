@@ -53,6 +53,8 @@ class V1beta2ResourceClaimTemplate(ResourceModel):
         Field(
             description="""Describes the ResourceClaim that is to be generated.
 
-This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore."""
+This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.""",
+            exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
-    ]
+        BeforeValidator(_default_if_none(V1beta2ResourceClaimTemplateSpec)),
+    ] = V1beta2ResourceClaimTemplateSpec()

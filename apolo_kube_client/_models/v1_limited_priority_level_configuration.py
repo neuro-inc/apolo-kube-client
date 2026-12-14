@@ -43,13 +43,12 @@ LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )""",
     ] = None
 
     limit_response: Annotated[
-        V1LimitResponse | None,
+        V1LimitResponse,
         Field(
             alias="limitResponse",
             description="""`limitResponse` indicates what to do with requests that can not be executed right now""",
-            exclude_if=lambda v: v is None,
         ),
-    ] = None
+    ]
 
     nominal_concurrency_shares: Annotated[
         int | None,

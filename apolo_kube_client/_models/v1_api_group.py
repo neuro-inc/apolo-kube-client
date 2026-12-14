@@ -48,7 +48,7 @@ class V1APIGroup(BaseConfiguredModel):
         ),
     ] = None
 
-    server_address_by_client_cid_rs: Annotated[
+    server_address_by_client_cidrs: Annotated[
         list[V1ServerAddressByClientCIDR],
         Field(
             alias="serverAddressByClientCIDRs",

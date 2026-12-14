@@ -29,6 +29,14 @@ In future we may want to introduce the PermanentlyUnhealthy Status.""",
         ),
     ] = None
 
+    message: Annotated[
+        str | None,
+        Field(
+            description="""Message provides human-readable context for Health (e.g. "ECC error count exceeded threshold"). This field is populated by the kubelet when ResourceHealthStatusMessage is enabled if the DRA plugin returns a message, and is null otherwise.""",
+            exclude_if=lambda v: v is None,
+        ),
+    ] = None
+
     resource_id: Annotated[
         str,
         Field(

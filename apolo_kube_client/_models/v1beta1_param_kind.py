@@ -19,7 +19,7 @@ class V1beta1ParamKind(BaseConfiguredModel):
         str | None,
         Field(
             alias="apiVersion",
-            description="""APIVersion is the API group version the resources belong to. In format of "group/version". Required.""",
+            description="""apiVersion is the API group version the resources belong to. In format of "group/version". Required.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -27,7 +27,7 @@ class V1beta1ParamKind(BaseConfiguredModel):
     kind: Annotated[
         str | None,
         Field(
-            description="""Kind is the API kind the resources belong to. Required.""",
+            description="""kind is the API kind the resources belong to. Required.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None

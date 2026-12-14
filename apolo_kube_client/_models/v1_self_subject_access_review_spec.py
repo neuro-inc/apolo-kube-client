@@ -12,7 +12,7 @@ __all__ = ("V1SelfSubjectAccessReviewSpec",)
 
 
 class V1SelfSubjectAccessReviewSpec(BaseConfiguredModel):
-    """SelfSubjectAccessReviewSpec is a description of the access request.  Exactly one of ResourceAuthorizationAttributes and NonResourceAuthorizationAttributes must be set"""
+    """SelfSubjectAccessReviewSpec is a description of the access request.  Exactly one of resourceAttributes and nonResourceAttributes must be set"""
 
     kubernetes_ref: ClassVar[Final[str]] = (
         "io.k8s.api.authorization.v1.SelfSubjectAccessReviewSpec"
@@ -22,7 +22,7 @@ class V1SelfSubjectAccessReviewSpec(BaseConfiguredModel):
         V1NonResourceAttributes,
         Field(
             alias="nonResourceAttributes",
-            description="""NonResourceAttributes describes information for a non-resource access request""",
+            description="""nonResourceAttributes describes information for a non-resource access request""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1NonResourceAttributes)),
@@ -32,7 +32,7 @@ class V1SelfSubjectAccessReviewSpec(BaseConfiguredModel):
         V1ResourceAttributes,
         Field(
             alias="resourceAttributes",
-            description="""ResourceAuthorizationAttributes describes information for a resource access request""",
+            description="""resourceAttributes describes information for a resource access request""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1ResourceAttributes)),

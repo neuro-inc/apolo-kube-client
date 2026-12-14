@@ -46,12 +46,11 @@ class V1DaemonSet(ResourceModel):
     ] = V1ObjectMeta()
 
     spec: Annotated[
-        V1DaemonSetSpec | None,
+        V1DaemonSetSpec,
         Field(
-            description="""The desired behavior of this daemon set. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status""",
-            exclude_if=lambda v: v is None,
+            description="""The desired behavior of this daemon set. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status"""
         ),
-    ] = None
+    ]
 
     status: Annotated[
         V1DaemonSetStatus | None,

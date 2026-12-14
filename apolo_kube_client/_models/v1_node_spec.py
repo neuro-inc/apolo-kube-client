@@ -5,6 +5,7 @@ from pydantic import BeforeValidator, Field
 from .base_model import BaseConfiguredModel
 from .utils import _collection_if_none, _default_if_none
 from .v1_node_config_source import V1NodeConfigSource
+from .v1_node_pod_preemption_policy import V1NodePodPreemptionPolicy
 from .v1_taint import V1Taint
 
 
@@ -44,7 +45,7 @@ class V1NodeSpec(BaseConfiguredModel):
         ),
     ] = None
 
-    pod_cid_rs: Annotated[
+    pod_cidrs: Annotated[
         list[str],
         Field(
             alias="podCIDRs",
@@ -53,6 +54,16 @@ class V1NodeSpec(BaseConfiguredModel):
         ),
         BeforeValidator(_collection_if_none("[]")),
     ] = []
+
+    pod_preemption_policy: Annotated[
+        V1NodePodPreemptionPolicy,
+        Field(
+            alias="podPreemptionPolicy",
+            description="""PodPreemptionPolicy controls the node-level preemption behaviors for pods on this node. This is an alpha field and requires enabling the InPlacePodVerticalScalingSchedulerPreemption feature gate.""",
+            exclude_if=lambda v: not v.__pydantic_fields_set__,
+        ),
+        BeforeValidator(_default_if_none(V1NodePodPreemptionPolicy)),
+    ] = V1NodePodPreemptionPolicy()
 
     provider_id: Annotated[
         str | None,

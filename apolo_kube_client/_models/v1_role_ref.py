@@ -14,17 +14,18 @@ class V1RoleRef(BaseConfiguredModel):
     kubernetes_ref: ClassVar[Final[str]] = "io.k8s.api.rbac.v1.RoleRef"
 
     api_group: Annotated[
-        str,
+        str | None,
         Field(
             alias="apiGroup",
-            description="""APIGroup is the group for the resource being referenced""",
+            description="""apiGroup is the group for the resource being referenced""",
+            exclude_if=lambda v: v is None,
         ),
-    ]
+    ] = None
 
     kind: Annotated[
-        str, Field(description="""Kind is the type of resource being referenced""")
+        str, Field(description="""kind is the type of resource being referenced""")
     ]
 
     name: Annotated[
-        str, Field(description="""Name is the name of resource being referenced""")
+        str, Field(description="""name is the name of resource being referenced""")
     ]

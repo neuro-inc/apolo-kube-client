@@ -20,7 +20,7 @@ class V1VolumeError(BaseConfiguredModel):
             alias="errorCode",
             description="""errorCode is a numeric gRPC code representing the error encountered during Attach or Detach operations.
 
-This is an optional, beta field that requires the MutableCSINodeAllocatableCount feature gate being enabled to be set.""",
+This field requires the MutableCSINodeAllocatableCount feature gate being enabled to be set.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None

@@ -50,9 +50,11 @@ class V1beta2ResourceClaim(ResourceModel):
     spec: Annotated[
         V1beta2ResourceClaimSpec,
         Field(
-            description="""Spec describes what is being requested and how to configure it. The spec is immutable."""
+            description="""Spec describes what is being requested and how to configure it. The spec is immutable.""",
+            exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
-    ]
+        BeforeValidator(_default_if_none(V1beta2ResourceClaimSpec)),
+    ] = V1beta2ResourceClaimSpec()
 
     status: Annotated[
         V1beta2ResourceClaimStatus,

@@ -20,7 +20,7 @@ class V1RuleWithOperations(BaseConfiguredModel):
         list[str],
         Field(
             alias="apiGroups",
-            description="""APIGroups is the API groups the resources belong to. '*' is all groups. If '*' is present, the length of the slice must be one. Required.""",
+            description="""apiGroups is the API groups the resources belong to. '*' is all groups. If '*' is present, the length of the slice must be one. Required.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),
@@ -30,7 +30,7 @@ class V1RuleWithOperations(BaseConfiguredModel):
         list[str],
         Field(
             alias="apiVersions",
-            description="""APIVersions is the API versions the resources belong to. '*' is all versions. If '*' is present, the length of the slice must be one. Required.""",
+            description="""apiVersions is the API versions the resources belong to. '*' is all versions. If '*' is present, the length of the slice must be one. Required.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),
@@ -39,7 +39,7 @@ class V1RuleWithOperations(BaseConfiguredModel):
     operations: Annotated[
         list[str],
         Field(
-            description="""Operations is the operations the admission hook cares about - CREATE, UPDATE, DELETE, CONNECT or * for all of those operations and any future admission operations that are added. If '*' is present, the length of the slice must be one. Required.""",
+            description="""operations is the operations the admission hook cares about - CREATE, UPDATE, DELETE, CONNECT or * for all of those operations and any future admission operations that are added. If '*' is present, the length of the slice must be one. Required.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),
@@ -48,7 +48,7 @@ class V1RuleWithOperations(BaseConfiguredModel):
     resources: Annotated[
         list[str],
         Field(
-            description="""Resources is a list of resources this rule applies to.
+            description="""resources is a list of resources this rule applies to.
 
 For example: 'pods' means pods. 'pods/log' means the log subresource of pods. '*' means all resources, but not subresources. 'pods/*' means all subresources of pods. '*/scale' means all scale subresources. '*/*' means all resources and their subresources.
 

@@ -13,7 +13,12 @@ class V1ConfigMapKeySelector(BaseConfiguredModel):
 
     kubernetes_ref: ClassVar[Final[str]] = "io.k8s.api.core.v1.ConfigMapKeySelector"
 
-    key: Annotated[str, Field(description="""The key to select.""")]
+    key: Annotated[
+        str,
+        Field(
+            description="""The key to select from the ConfigMap's Data field. Keys in the BinaryData field are not currently propagated to container env vars."""
+        ),
+    ]
 
     name: Annotated[
         str | None,

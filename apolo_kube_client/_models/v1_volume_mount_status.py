@@ -1,8 +1,10 @@
 from typing import Annotated, ClassVar, Final
 
-from pydantic import Field
+from pydantic import BeforeValidator, Field
 
 from .base_model import BaseConfiguredModel
+from .utils import _default_if_none
+from .v1_volume_status import V1VolumeStatus
 
 
 __all__ = ("V1VolumeMountStatus",)
@@ -45,3 +47,13 @@ class V1VolumeMountStatus(BaseConfiguredModel):
             exclude_if=lambda v: v is None,
         ),
     ] = None
+
+    volume_status: Annotated[
+        V1VolumeStatus,
+        Field(
+            alias="volumeStatus",
+            description="""volumeStatus represents volume-type-specific status about the mounted volume.""",
+            exclude_if=lambda v: not v.__pydantic_fields_set__,
+        ),
+        BeforeValidator(_default_if_none(V1VolumeStatus)),
+    ] = V1VolumeStatus()

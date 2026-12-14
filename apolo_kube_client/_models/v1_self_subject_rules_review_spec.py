@@ -18,7 +18,7 @@ class V1SelfSubjectRulesReviewSpec(BaseConfiguredModel):
     namespace: Annotated[
         str | None,
         Field(
-            description="""Namespace to evaluate rules for. Required.""",
+            description="""namespace to evaluate rules for. Required.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None

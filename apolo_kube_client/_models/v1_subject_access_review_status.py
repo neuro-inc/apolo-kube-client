@@ -18,14 +18,14 @@ class V1SubjectAccessReviewStatus(BaseConfiguredModel):
     allowed: Annotated[
         bool,
         Field(
-            description="""Allowed is required. True if the action would be allowed, false otherwise."""
+            description="""allowed is required. True if the action would be allowed, false otherwise."""
         ),
     ]
 
     denied: Annotated[
         bool | None,
         Field(
-            description="""Denied is optional. True if the action would be denied, otherwise false. If both allowed is false and denied is false, then the authorizer has no opinion on whether to authorize the action. Denied may not be true if Allowed is true.""",
+            description="""denied is optional. True if the action would be denied, otherwise false. If both allowed is false and denied is false, then the authorizer has no opinion on whether to authorize the action. Denied may not be true if Allowed is true.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -34,7 +34,7 @@ class V1SubjectAccessReviewStatus(BaseConfiguredModel):
         str | None,
         Field(
             alias="evaluationError",
-            description="""EvaluationError is an indication that some error occurred during the authorization check. It is entirely possible to get an error and be able to continue determine authorization status in spite of it. For instance, RBAC can be missing a role, but enough roles are still present and bound to reason about the request.""",
+            description="""evaluationError is an indication that some error occurred during the authorization check. It is entirely possible to get an error and be able to continue determine authorization status in spite of it. For instance, RBAC can be missing a role, but enough roles are still present and bound to reason about the request.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -42,7 +42,7 @@ class V1SubjectAccessReviewStatus(BaseConfiguredModel):
     reason: Annotated[
         str | None,
         Field(
-            description="""Reason is optional.  It indicates why a request was allowed or denied.""",
+            description="""reason is optional.  It indicates why a request was allowed or denied.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None

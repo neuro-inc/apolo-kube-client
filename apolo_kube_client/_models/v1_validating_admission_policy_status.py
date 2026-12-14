@@ -21,7 +21,7 @@ class V1ValidatingAdmissionPolicyStatus(BaseConfiguredModel):
     conditions: Annotated[
         list[V1Condition],
         Field(
-            description="""The conditions represent the latest available observations of a policy's current state.""",
+            description="""conditions represent the latest available observations of a policy's current state.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),
@@ -31,7 +31,7 @@ class V1ValidatingAdmissionPolicyStatus(BaseConfiguredModel):
         int | None,
         Field(
             alias="observedGeneration",
-            description="""The generation observed by the controller.""",
+            description="""observedGeneration is the generation observed by the controller.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -40,7 +40,7 @@ class V1ValidatingAdmissionPolicyStatus(BaseConfiguredModel):
         V1TypeChecking,
         Field(
             alias="typeChecking",
-            description="""The results of type checking for each expression. Presence of this field indicates the completion of the type checking.""",
+            description="""typeChecking contains the results of type checking for each expression. Presence of this field indicates the completion of the type checking.""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1TypeChecking)),

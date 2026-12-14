@@ -48,7 +48,7 @@ class V1ValidatingAdmissionPolicyBinding(ResourceModel):
     metadata: Annotated[
         V1ObjectMeta,
         Field(
-            description="""Standard object metadata; More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata.""",
+            description="""metadata is the standard object metadata; More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata.""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1ObjectMeta)),
@@ -57,8 +57,6 @@ class V1ValidatingAdmissionPolicyBinding(ResourceModel):
     spec: Annotated[
         V1ValidatingAdmissionPolicyBindingSpec,
         Field(
-            description="""Specification of the desired behavior of the ValidatingAdmissionPolicyBinding.""",
-            exclude_if=lambda v: not v.__pydantic_fields_set__,
+            description="""spec defines the desired behavior of the ValidatingAdmissionPolicyBinding."""
         ),
-        BeforeValidator(_default_if_none(V1ValidatingAdmissionPolicyBindingSpec)),
-    ] = V1ValidatingAdmissionPolicyBindingSpec()
+    ]
