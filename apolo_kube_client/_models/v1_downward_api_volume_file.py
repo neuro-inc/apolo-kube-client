@@ -47,3 +47,11 @@ class V1DownwardAPIVolumeFile(BaseConfiguredModel):
             exclude_if=lambda v: v is None,
         ),
     ] = None
+
+    user: Annotated[
+        int | None,
+        Field(
+            description="""user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.""",
+            exclude_if=lambda v: v is None,
+        ),
+    ] = None

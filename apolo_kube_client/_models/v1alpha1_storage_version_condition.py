@@ -20,7 +20,7 @@ class V1alpha1StorageVersionCondition(BaseConfiguredModel):
         datetime | None,
         Field(
             alias="lastTransitionTime",
-            description="""Last time the condition transitioned from one status to another.""",
+            description="""lastTransitionTime is the last time the condition transitioned from one status to another.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -28,7 +28,7 @@ class V1alpha1StorageVersionCondition(BaseConfiguredModel):
     message: Annotated[
         str,
         Field(
-            description="""A human readable message indicating details about the transition."""
+            description="""message is a human readable string indicating details about the transition."""
         ),
     ]
 
@@ -36,18 +36,18 @@ class V1alpha1StorageVersionCondition(BaseConfiguredModel):
         int | None,
         Field(
             alias="observedGeneration",
-            description="""If set, this represents the .metadata.generation that the condition was set based upon.""",
+            description="""observedGeneration represents the .metadata.generation that the condition was set based upon, if field is set.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
 
     reason: Annotated[
-        str, Field(description="""The reason for the condition's last transition.""")
+        str, Field(description="""reason for the condition's last transition.""")
     ]
 
     status: Annotated[
         str,
-        Field(description="""Status of the condition, one of True, False, Unknown."""),
+        Field(description="""status of the condition, one of True, False, Unknown."""),
     ]
 
-    type: Annotated[str, Field(description="""Type of the condition.""")]
+    type: Annotated[str, Field(description="""type of the condition.""")]

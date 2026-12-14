@@ -46,12 +46,11 @@ class V1CronJob(ResourceModel):
     ] = V1ObjectMeta()
 
     spec: Annotated[
-        V1CronJobSpec | None,
+        V1CronJobSpec,
         Field(
-            description="""Specification of the desired behavior of a cron job, including the schedule. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status""",
-            exclude_if=lambda v: v is None,
+            description="""Specification of the desired behavior of a cron job, including the schedule. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status"""
         ),
-    ] = None
+    ]
 
     status: Annotated[
         V1CronJobStatus,

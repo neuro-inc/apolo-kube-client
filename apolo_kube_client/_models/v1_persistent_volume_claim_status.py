@@ -3,9 +3,10 @@ from typing import Annotated, ClassVar, Final
 from pydantic import BeforeValidator, Field
 
 from .base_model import BaseConfiguredModel
-from .utils import _collection_if_none
+from .utils import _collection_if_none, _default_if_none
 from .v1_modify_volume_status import V1ModifyVolumeStatus
 from .v1_persistent_volume_claim_condition import V1PersistentVolumeClaimCondition
+from .v1_volume_health_status import V1VolumeHealthStatus
 
 
 __all__ = ("V1PersistentVolumeClaimStatus",)
@@ -59,9 +60,7 @@ For example: if expanding a PVC for more capacity - this field can be one of the
      - pvc.status.allocatedResourceStatus['storage'] = "NodeResizeFailed"
 When this field is not set, it means that no resize operation is in progress for the given PVC.
 
-A controller that receives PVC update with previously unknown resourceName or ClaimResourceStatus should ignore the update for the purpose it was designed. For example - a controller that only is responsible for resizing capacity of the volume, should ignore PVC updates that change other valid resources associated with PVC.
-
-This is an alpha field and requires enabling RecoverVolumeExpansionFailure feature.""",
+A controller that receives PVC update with previously unknown resourceName or ClaimResourceStatus should ignore the update for the purpose it was designed. For example - a controller that only is responsible for resizing capacity of the volume, should ignore PVC updates that change other valid resources associated with PVC.""",
             exclude_if=lambda v: v == {},
         ),
         BeforeValidator(_collection_if_none("{}")),
@@ -79,9 +78,7 @@ Apart from above values - keys that are unprefixed or have kubernetes.io prefix 
 
 Capacity reported here may be larger than the actual capacity when a volume expansion operation is requested. For storage quota, the larger value from allocatedResources and PVC.spec.resources is used. If allocatedResources is not set, PVC.spec.resources alone is used for quota calculation. If a volume expansion capacity request is lowered, allocatedResources is only lowered if there are no expansion operations in progress and if the actual volume capacity is equal or lower than the requested capacity.
 
-A controller that receives PVC update with previously unknown resourceName should ignore the update for the purpose it was designed. For example - a controller that only is responsible for resizing capacity of the volume, should ignore PVC updates that change other valid resources associated with PVC.
-
-This is an alpha field and requires enabling RecoverVolumeExpansionFailure feature.""",
+A controller that receives PVC update with previously unknown resourceName should ignore the update for the purpose it was designed. For example - a controller that only is responsible for resizing capacity of the volume, should ignore PVC updates that change other valid resources associated with PVC.""",
             exclude_if=lambda v: v == {},
         ),
         BeforeValidator(_collection_if_none("{}")),
@@ -113,6 +110,16 @@ This is an alpha field and requires enabling RecoverVolumeExpansionFailure featu
             exclude_if=lambda v: v is None,
         ),
     ] = None
+
+    health_status: Annotated[
+        V1VolumeHealthStatus,
+        Field(
+            alias="healthStatus",
+            description="""healthStatus contains the latest controller-reported health information for the volume bound to this claim.""",
+            exclude_if=lambda v: not v.__pydantic_fields_set__,
+        ),
+        BeforeValidator(_default_if_none(V1VolumeHealthStatus)),
+    ] = V1VolumeHealthStatus()
 
     modify_volume_status: Annotated[
         V1ModifyVolumeStatus | None,

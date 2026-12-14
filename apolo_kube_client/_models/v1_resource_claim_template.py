@@ -12,9 +12,7 @@ __all__ = ("V1ResourceClaimTemplate",)
 
 
 class V1ResourceClaimTemplate(ResourceModel):
-    """ResourceClaimTemplate is used to produce ResourceClaim objects.
-
-    This is an alpha type and requires enabling the DynamicResourceAllocation feature gate."""
+    """ResourceClaimTemplate is used to produce ResourceClaim objects."""
 
     kubernetes_ref: ClassVar[Final[str]] = (
         "io.k8s.api.resource.v1.ResourceClaimTemplate"
@@ -53,6 +51,8 @@ class V1ResourceClaimTemplate(ResourceModel):
         Field(
             description="""Describes the ResourceClaim that is to be generated.
 
-This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore."""
+This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.""",
+            exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
-    ]
+        BeforeValidator(_default_if_none(V1ResourceClaimTemplateSpec)),
+    ] = V1ResourceClaimTemplateSpec()

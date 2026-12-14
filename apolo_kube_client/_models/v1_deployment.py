@@ -46,12 +46,11 @@ class V1Deployment(ResourceModel):
     ] = V1ObjectMeta()
 
     spec: Annotated[
-        V1DeploymentSpec | None,
+        V1DeploymentSpec,
         Field(
-            description="""Specification of the desired behavior of the Deployment.""",
-            exclude_if=lambda v: v is None,
+            description="""Specification of the desired behavior of the Deployment."""
         ),
-    ] = None
+    ]
 
     status: Annotated[
         V1DeploymentStatus,

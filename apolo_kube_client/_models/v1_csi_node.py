@@ -5,6 +5,7 @@ from pydantic import BeforeValidator, Field
 from .base import ResourceModel
 from .utils import KubeMeta, _default_if_none
 from .v1_csi_node_spec import V1CSINodeSpec
+from .v1_csi_node_status import V1CSINodeStatus
 from .v1_object_meta import V1ObjectMeta
 
 
@@ -38,7 +39,7 @@ class V1CSINode(ResourceModel):
     metadata: Annotated[
         V1ObjectMeta,
         Field(
-            description="""Standard object's metadata. metadata.name must be the Kubernetes node name.""",
+            description="""metadata is the standard object metadata. metadata.name must be the Kubernetes node name.""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1ObjectMeta)),
@@ -47,3 +48,12 @@ class V1CSINode(ResourceModel):
     spec: Annotated[
         V1CSINodeSpec, Field(description="""spec is the specification of CSINode""")
     ]
+
+    status: Annotated[
+        V1CSINodeStatus,
+        Field(
+            description="""status contains health and status information for the node's storage.""",
+            exclude_if=lambda v: not v.__pydantic_fields_set__,
+        ),
+        BeforeValidator(_default_if_none(V1CSINodeStatus)),
+    ] = V1CSINodeStatus()

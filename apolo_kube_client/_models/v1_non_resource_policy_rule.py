@@ -15,7 +15,7 @@ class V1NonResourcePolicyRule(BaseConfiguredModel):
         "io.k8s.api.flowcontrol.v1.NonResourcePolicyRule"
     )
 
-    non_resource_ur_ls: Annotated[
+    non_resource_urls: Annotated[
         list[str],
         Field(
             alias="nonResourceURLs",

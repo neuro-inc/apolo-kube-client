@@ -9,6 +9,7 @@ from .v1beta1_device_attribute import V1beta1DeviceAttribute
 from .v1beta1_device_capacity import V1beta1DeviceCapacity
 from .v1beta1_device_counter_consumption import V1beta1DeviceCounterConsumption
 from .v1beta1_device_taint import V1beta1DeviceTaint
+from .v1beta1_node_allocatable_resource import V1beta1NodeAllocatableResource
 
 
 __all__ = ("V1beta1BasicDevice",)
@@ -62,7 +63,7 @@ The maximum number of binding conditions is 4.
 
 The conditions must be a valid condition type string.
 
-This is an alpha field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.""",
+This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),
@@ -78,7 +79,7 @@ The maximum number of binding failure conditions is 4.
 
 The conditions must be a valid condition type string.
 
-This is an alpha field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.""",
+This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),
@@ -90,7 +91,7 @@ This is an alpha field and requires enabling the DRADeviceBindingConditions and 
             alias="bindsToNode",
             description="""BindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
 
-This is an alpha field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.""",
+This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -114,11 +115,21 @@ The maximum number of attributes and capacities combined is 32.""",
 
 There can only be a single entry per counterSet.
 
-The total number of device counter consumption entries must be <= 32. In addition, the total number in the entire ResourceSlice must be <= 1024 (for example, 64 devices with 16 counters each).""",
+The maximum number of device counter consumptions per device is 2.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),
     ] = []
+
+    node_allocatable_resources: Annotated[
+        dict[str, V1beta1NodeAllocatableResource],
+        Field(
+            alias="nodeAllocatableResources",
+            description="""NodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.""",
+            exclude_if=lambda v: v == {},
+        ),
+        BeforeValidator(_collection_if_none("{}")),
+    ] = {}
 
     node_name: Annotated[
         str | None,
@@ -149,9 +160,9 @@ Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of N
         Field(
             description="""If specified, these are the driver-defined taints.
 
-The maximum number of taints is 4.
+The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.
 
-This is an alpha field and requires enabling the DRADeviceTaints feature gate.""",
+This is a beta field and requires enabling the DRADeviceTaints feature gate.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),

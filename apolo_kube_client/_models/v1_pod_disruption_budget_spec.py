@@ -23,7 +23,7 @@ class V1PodDisruptionBudgetSpec(BaseConfiguredModel):
         JsonType,
         Field(
             alias="maxUnavailable",
-            description="""An eviction is allowed if at most "maxUnavailable" pods selected by "selector" are unavailable after the eviction, i.e. even in absence of the evicted pod. For example, one can prevent all voluntary evictions by specifying 0. This is a mutually exclusive setting with "minAvailable".""",
+            description="""maxUnavailable indicates that an eviction is allowed if at most "maxUnavailable" pods selected by "selector" are unavailable after the eviction, i.e. even in absence of the evicted pod. For example, one can prevent all voluntary evictions by specifying 0. This is a mutually exclusive setting with "minAvailable".""",
             exclude_if=lambda v: v == {},
         ),
     ] = {}
@@ -32,7 +32,7 @@ class V1PodDisruptionBudgetSpec(BaseConfiguredModel):
         JsonType,
         Field(
             alias="minAvailable",
-            description="""An eviction is allowed if at least "minAvailable" pods selected by "selector" will still be available after the eviction, i.e. even in the absence of the evicted pod.  So for example you can prevent all voluntary evictions by specifying "100%".""",
+            description="""minAvailable indicates that an eviction is allowed if at least "minAvailable" pods selected by "selector" will still be available after the eviction, i.e. even in the absence of the evicted pod.  So for example you can prevent all voluntary evictions by specifying "100%".""",
             exclude_if=lambda v: v == {},
         ),
     ] = {}
@@ -40,7 +40,7 @@ class V1PodDisruptionBudgetSpec(BaseConfiguredModel):
     selector: Annotated[
         V1LabelSelector,
         Field(
-            description="""Label query over pods whose evictions are managed by the disruption budget. A null selector will match no pods, while an empty ({}) selector will select all pods within the namespace.""",
+            description="""selector is a label query over pods whose evictions are managed by the disruption budget. A null selector will match no pods, while an empty ({}) selector will select all pods within the namespace.""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1LabelSelector)),
@@ -50,7 +50,7 @@ class V1PodDisruptionBudgetSpec(BaseConfiguredModel):
         str | None,
         Field(
             alias="unhealthyPodEvictionPolicy",
-            description="""UnhealthyPodEvictionPolicy defines the criteria for when unhealthy pods should be considered for eviction. Current implementation considers healthy pods, as pods that have status.conditions item with type="Ready",status="True".
+            description="""unhealthyPodEvictionPolicy defines the criteria for when unhealthy pods should be considered for eviction. Current implementation considers healthy pods, as pods that have status.conditions item with type="Ready",status="True".
 
 Valid policies are IfHealthyBudget and AlwaysAllow. If no policy is specified, the default behavior will be used, which corresponds to the IfHealthyBudget policy.
 

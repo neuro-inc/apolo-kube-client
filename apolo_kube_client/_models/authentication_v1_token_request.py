@@ -39,7 +39,7 @@ class AuthenticationV1TokenRequest(ResourceModel):
     metadata: Annotated[
         V1ObjectMeta,
         Field(
-            description="""Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata""",
+            description="""metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1ObjectMeta)),
@@ -48,14 +48,17 @@ class AuthenticationV1TokenRequest(ResourceModel):
     spec: Annotated[
         V1TokenRequestSpec,
         Field(
-            description="""Spec holds information about the request being evaluated"""
+            description="""spec holds information about the request being evaluated""",
+            exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
-    ]
+        BeforeValidator(_default_if_none(V1TokenRequestSpec)),
+    ] = V1TokenRequestSpec()
 
     status: Annotated[
-        V1TokenRequestStatus | None,
+        V1TokenRequestStatus,
         Field(
-            description="""Status is filled in by the server and indicates whether the token can be authenticated.""",
-            exclude_if=lambda v: v is None,
+            description="""status is filled in by the server and indicates whether the token can be authenticated.""",
+            exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
-    ] = None
+        BeforeValidator(_default_if_none(V1TokenRequestStatus)),
+    ] = V1TokenRequestStatus()

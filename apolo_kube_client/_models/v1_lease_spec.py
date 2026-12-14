@@ -54,7 +54,7 @@ class V1LeaseSpec(BaseConfiguredModel):
         str | None,
         Field(
             alias="preferredHolder",
-            description="""PreferredHolder signals to a lease holder that the lease has a more optimal holder and should be given up. This field can only be set if Strategy is also set.""",
+            description="""preferredHolder signals to a lease holder that the lease has a more optimal holder and should be given up. This field can only be set if Strategy is also set.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -71,7 +71,7 @@ class V1LeaseSpec(BaseConfiguredModel):
     strategy: Annotated[
         str | None,
         Field(
-            description="""Strategy indicates the strategy for picking the leader for coordinated leader election. If the field is not specified, there is no active coordination for this lease. (Alpha) Using this field requires the CoordinatedLeaderElection feature gate to be enabled.""",
+            description="""strategy indicates the strategy for picking the leader for coordinated leader election. If the field is not specified, there is no active coordination for this lease. (Alpha) Using this field requires the CoordinatedLeaderElection feature gate to be enabled.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None

@@ -103,9 +103,7 @@ Once set, the field can only be removed when the job is suspended. The field can
     terminating: Annotated[
         int | None,
         Field(
-            description="""The number of pods which are terminating (in phase Pending or Running and have a deletionTimestamp).
-
-This field is beta-level. The job controller populates the field when the feature gate JobPodReplacementPolicy is enabled (enabled by default).""",
+            description="""The number of pods which are terminating (in phase Pending or Running and have a deletionTimestamp).""",
             exclude_if=lambda v: v is None,
         ),
     ] = None

@@ -41,7 +41,7 @@ class V1SubjectAccessReview(ResourceModel):
     metadata: Annotated[
         V1ObjectMeta,
         Field(
-            description="""Standard list metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata""",
+            description="""metadata is the standard list metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1ObjectMeta)),
@@ -50,14 +50,14 @@ class V1SubjectAccessReview(ResourceModel):
     spec: Annotated[
         V1SubjectAccessReviewSpec,
         Field(
-            description="""Spec holds information about the request being evaluated"""
+            description="""spec holds information about the request being evaluated"""
         ),
     ]
 
     status: Annotated[
         V1SubjectAccessReviewStatus | None,
         Field(
-            description="""Status is filled in by the server and indicates whether the request is allowed or not""",
+            description="""status is filled in by the server and indicates whether the request is allowed or not""",
             exclude_if=lambda v: v is None,
         ),
     ] = None

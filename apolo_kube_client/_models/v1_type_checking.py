@@ -21,7 +21,7 @@ class V1TypeChecking(BaseConfiguredModel):
         list[V1ExpressionWarning],
         Field(
             alias="expressionWarnings",
-            description="""The type checking warnings for each expression.""",
+            description="""expressionWarnings contains the type checking warnings for each expression.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),

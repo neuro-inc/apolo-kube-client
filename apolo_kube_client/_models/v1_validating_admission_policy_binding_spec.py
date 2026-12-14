@@ -3,7 +3,7 @@ from typing import Annotated, ClassVar, Final
 from pydantic import BeforeValidator, Field
 
 from .base_model import BaseConfiguredModel
-from .utils import _collection_if_none, _default_if_none
+from .utils import _default_if_none
 from .v1_match_resources import V1MatchResources
 from .v1_param_ref import V1ParamRef
 
@@ -22,7 +22,7 @@ class V1ValidatingAdmissionPolicyBindingSpec(BaseConfiguredModel):
         V1MatchResources,
         Field(
             alias="matchResources",
-            description="""MatchResources declares what resources match this binding and will be validated by it. Note that this is intersected with the policy's matchConstraints, so only requests that are matched by the policy can be selected by this. If this is unset, all resources matched by the policy are validated by this binding When resourceRules is unset, it does not constrain resource matching. If a resource is matched by the other fields of this object, it will be validated. Note that this is differs from ValidatingAdmissionPolicy matchConstraints, where resourceRules are required.""",
+            description="""matchResources declares what resources match this binding and will be validated by it. Note that this is intersected with the policy's matchConstraints, so only requests that are matched by the policy can be selected by this. If this is unset, all resources matched by the policy are validated by this binding When resourceRules is unset, it does not constrain resource matching. If a resource is matched by the other fields of this object, it will be validated. Note that this is differs from ValidatingAdmissionPolicy matchConstraints, where resourceRules are required.""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1MatchResources)),
@@ -39,13 +39,12 @@ class V1ValidatingAdmissionPolicyBindingSpec(BaseConfiguredModel):
     ] = V1ParamRef()
 
     policy_name: Annotated[
-        str | None,
+        str,
         Field(
             alias="policyName",
-            description="""PolicyName references a ValidatingAdmissionPolicy name which the ValidatingAdmissionPolicyBinding binds to. If the referenced resource does not exist, this binding is considered invalid and will be ignored Required.""",
-            exclude_if=lambda v: v is None,
+            description="""policyName references a ValidatingAdmissionPolicy name which the ValidatingAdmissionPolicyBinding binds to. If the referenced resource does not exist, this binding is considered invalid and will be ignored Required.""",
         ),
-    ] = None
+    ]
 
     validation_actions: Annotated[
         list[str],
@@ -70,7 +69,5 @@ Clients should expect to handle additional values by ignoring any values not rec
 "Deny" and "Warn" may not be used together since this combination needlessly duplicates the validation failure both in the API response body and the HTTP warning headers.
 
 Required.""",
-            exclude_if=lambda v: v == [],
         ),
-        BeforeValidator(_collection_if_none("[]")),
-    ] = []
+    ]

@@ -25,7 +25,7 @@ Combined with ResourceSliceCount, this mechanism enables consumers to detect poo
     name: Annotated[
         str,
         Field(
-            description="""Name is used to identify the pool. For node-local devices, this is often the node name, but this is not required.
+            description="""Name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
 
 It must not be longer than 253 characters and must consist of one or more DNS sub-domains separated by slashes. This field is immutable."""
         ),

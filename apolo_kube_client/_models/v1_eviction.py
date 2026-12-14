@@ -32,7 +32,7 @@ class V1Eviction(ResourceModel):
         V1DeleteOptions,
         Field(
             alias="deleteOptions",
-            description="""DeleteOptions may be provided""",
+            description="""deleteOptions may be provided""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1DeleteOptions)),
@@ -48,7 +48,7 @@ class V1Eviction(ResourceModel):
     metadata: Annotated[
         V1ObjectMeta,
         Field(
-            description="""ObjectMeta describes the pod that is being evicted.""",
+            description="""metadata describes the pod that is being evicted.""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1ObjectMeta)),

@@ -26,6 +26,15 @@ class V1SecretVolumeSource(BaseConfiguredModel):
         ),
     ] = None
 
+    default_user: Annotated[
+        int | None,
+        Field(
+            alias="defaultUser",
+            description="""defaultUser is Optional: The owner UID of the created files by default. The defaultUser field is only used as a fallback when the item-level user field is unset. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.""",
+            exclude_if=lambda v: v is None,
+        ),
+    ] = None
+
     items: Annotated[
         list[V1KeyToPath],
         Field(

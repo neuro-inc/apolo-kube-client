@@ -1,3 +1,4 @@
+import ast
 import json
 import keyword
 import re
@@ -86,8 +87,23 @@ def _collection_if_none(type_: str) -> Callable[[Any], Any]:
 """
 
 
-LIST_RE = re.compile(r"^list\[(?P<item>.+)\]$")
-DICT_RE = re.compile(r"^dict\((?P<key>.+), (?P<val>.+)\)$")
+LIST_RE = re.compile(r"^[Ll]ist\[(?P<item>.+)\]$")
+DICT_RE = re.compile(r"^(?:dict\(|Dict\[)(?P<key>[^,]+), (?P<val>.+)[)\]]$")
+
+# Kubernetes omits aggregated discovery response models from its OpenAPI v2 schema.
+MODELS_NOT_IN_K8S_SPEC = {
+    "V1GroupVersionKind",
+    "V2APIGroupDiscovery",
+    "V2APIGroupDiscoveryList",
+    "V2APIResourceDiscovery",
+    "V2APISubresourceDiscovery",
+    "V2APIVersionDiscovery",
+    "V2beta1APIGroupDiscovery",
+    "V2beta1APIGroupDiscoveryList",
+    "V2beta1APIResourceDiscovery",
+    "V2beta1APISubresourceDiscovery",
+    "V2beta1APIVersionDiscovery",
+}
 
 
 def mod_name(cls_name: str) -> str:
@@ -177,7 +193,8 @@ def parse_type(self_name: str, descr: str) -> ParseTypeRes:
                 False,
                 False,
             )
-        case "str":
+        case "str" | "bytes":
+            # Kubernetes JSON encodes byte fields as base64 strings.
             return ParseTypeRes(
                 "str",
                 frozenset(),
@@ -259,6 +276,12 @@ def generate(
     name = cls.__name__
     if has_required_fields.get(name, -1) >= 0:
         # already processed
+        return
+    if name == "V1alpha3DeviceTaintSelector":
+        # Its existing model also accepts fields removed in Kubernetes 1.37.
+        has_required_fields[name] = 0
+        init_lines.append(f"from .{modname} import {name}")
+        all_names.add(name)
         return
     print(f"Generate {name}")  # noqa: T201
     imports: set[str] = set()
@@ -478,6 +501,7 @@ def main() -> None:
     root_dir = here.parent.parent / "apolo_kube_client"
     target_dir = root_dir / "_models"
     target_dir.mkdir(exist_ok=True)
+    previous_exports = ast.parse((target_dir / "__init__.py").read_text())
     init_lines: list[str] = []
     all_names: set[str] = set()
     with (here.parent / "swagger.json").open() as swagger_file:
@@ -488,6 +512,8 @@ def main() -> None:
         "V1ContainerStateWaiting": -1,
     }
     for name in dir(models):
+        if name in MODELS_NOT_IN_K8S_SPEC:
+            continue
         obj = getattr(models, name)
         if isinstance(obj, type):
             generate(
@@ -498,6 +524,14 @@ def main() -> None:
     (target_dir / "utils.py").write_text(UTILS_MOD)
     init_lines.append("from .base import CollectionModel, ListModel, ResourceModel")
     all_names |= {"CollectionModel", "ListModel", "ResourceModel"}
+
+    # Keep older API models available when the upstream SDK stops exporting them.
+    for node in previous_exports.body:
+        if isinstance(node, ast.ImportFrom):
+            for alias in node.names:
+                if alias.name not in all_names:
+                    init_lines.append(f"from .{node.module} import {alias.name}")
+                    all_names.add(alias.name)
 
     all = ", ".join(f'"{name}"' for name in sorted(all_names))  # noqa: A001
     init_lines.append(f"__all__ = ({all})")

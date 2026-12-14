@@ -16,18 +16,18 @@ class AdmissionregistrationV1ServiceReference(BaseConfiguredModel):
     )
 
     name: Annotated[
-        str, Field(description="""`name` is the name of the service. Required""")
+        str, Field(description="""name is the name of the service. Required""")
     ]
 
     namespace: Annotated[
         str,
-        Field(description="""`namespace` is the namespace of the service. Required"""),
+        Field(description="""namespace is the namespace of the service. Required"""),
     ]
 
     path: Annotated[
         str | None,
         Field(
-            description="""`path` is an optional URL path which will be sent in any request to this service.""",
+            description="""path is an optional URL path which will be sent in any request to this service.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -35,7 +35,7 @@ class AdmissionregistrationV1ServiceReference(BaseConfiguredModel):
     port: Annotated[
         int | None,
         Field(
-            description="""If specified, the port on the service that hosting webhook. Default to 443 for backward compatibility. `port` should be a valid port number (1-65535, inclusive).""",
+            description="""port is the port on the service that hosts the webhook. Default to 443 for backward compatibility. `port` should be a valid port number (1-65535, inclusive).""",
             exclude_if=lambda v: v is None,
         ),
     ] = None

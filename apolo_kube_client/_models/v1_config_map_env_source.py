@@ -11,7 +11,7 @@ __all__ = ("V1ConfigMapEnvSource",)
 class V1ConfigMapEnvSource(BaseConfiguredModel):
     """ConfigMapEnvSource selects a ConfigMap to populate the environment variables with.
 
-    The contents of the target ConfigMap's Data field will represent the key-value pairs as environment variables."""
+    The contents of the target ConfigMap's Data field will represent the key-value pairs as environment variables. Keys in the BinaryData field are not currently propagated to container env vars."""
 
     kubernetes_ref: ClassVar[Final[str]] = "io.k8s.api.core.v1.ConfigMapEnvSource"
 

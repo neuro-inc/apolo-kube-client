@@ -36,7 +36,7 @@ class V1APIVersions(BaseConfiguredModel):
         ),
     ] = "APIVersions"
 
-    server_address_by_client_cid_rs: Annotated[
+    server_address_by_client_cidrs: Annotated[
         list[V1ServerAddressByClientCIDR],
         Field(
             alias="serverAddressByClientCIDRs",

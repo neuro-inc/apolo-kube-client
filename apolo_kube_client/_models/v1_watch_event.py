@@ -43,8 +43,6 @@ class V1WatchEvent(BaseConfiguredModel):
         KubeMeta(group="authorization.k8s.io", kind="WatchEvent", version="v1beta1"),
         KubeMeta(group="autoscaling", kind="WatchEvent", version="v1"),
         KubeMeta(group="autoscaling", kind="WatchEvent", version="v2"),
-        KubeMeta(group="autoscaling", kind="WatchEvent", version="v2beta1"),
-        KubeMeta(group="autoscaling", kind="WatchEvent", version="v2beta2"),
         KubeMeta(group="batch", kind="WatchEvent", version="v1"),
         KubeMeta(group="batch", kind="WatchEvent", version="v1beta1"),
         KubeMeta(group="certificates.k8s.io", kind="WatchEvent", version="v1"),
@@ -72,6 +70,7 @@ class V1WatchEvent(BaseConfiguredModel):
         KubeMeta(
             group="internal.apiserver.k8s.io", kind="WatchEvent", version="v1alpha1"
         ),
+        KubeMeta(group="lifecycle.k8s.io", kind="WatchEvent", version="v1alpha1"),
         KubeMeta(group="networking.k8s.io", kind="WatchEvent", version="v1"),
         KubeMeta(group="networking.k8s.io", kind="WatchEvent", version="v1beta1"),
         KubeMeta(group="node.k8s.io", kind="WatchEvent", version="v1"),
@@ -91,14 +90,13 @@ class V1WatchEvent(BaseConfiguredModel):
         KubeMeta(group="resource.k8s.io", kind="WatchEvent", version="v1beta1"),
         KubeMeta(group="resource.k8s.io", kind="WatchEvent", version="v1beta2"),
         KubeMeta(group="scheduling.k8s.io", kind="WatchEvent", version="v1"),
-        KubeMeta(group="scheduling.k8s.io", kind="WatchEvent", version="v1alpha1"),
+        KubeMeta(group="scheduling.k8s.io", kind="WatchEvent", version="v1alpha3"),
         KubeMeta(group="scheduling.k8s.io", kind="WatchEvent", version="v1beta1"),
         KubeMeta(group="storage.k8s.io", kind="WatchEvent", version="v1"),
         KubeMeta(group="storage.k8s.io", kind="WatchEvent", version="v1alpha1"),
         KubeMeta(group="storage.k8s.io", kind="WatchEvent", version="v1beta1"),
-        KubeMeta(
-            group="storagemigration.k8s.io", kind="WatchEvent", version="v1alpha1"
-        ),
+        KubeMeta(group="storagemigration.k8s.io", kind="WatchEvent", version="v1"),
+        KubeMeta(group="storagemigration.k8s.io", kind="WatchEvent", version="v1beta1"),
     )
 
     object: Annotated[

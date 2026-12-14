@@ -79,6 +79,15 @@ class V1NodeSystemInfo(BaseConfiguredModel):
         ),
     ]
 
+    running_in_user_namespace: Annotated[
+        bool | None,
+        Field(
+            alias="runningInUserNamespace",
+            description="""Whether the node is running in a user namespace.""",
+            exclude_if=lambda v: v is None,
+        ),
+    ] = None
+
     swap: Annotated[
         V1NodeSwapStatus,
         Field(

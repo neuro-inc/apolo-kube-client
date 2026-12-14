@@ -39,7 +39,7 @@ class V1PodDisruptionBudget(ResourceModel):
     metadata: Annotated[
         V1ObjectMeta,
         Field(
-            description="""Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata""",
+            description="""metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1ObjectMeta)),
@@ -48,16 +48,17 @@ class V1PodDisruptionBudget(ResourceModel):
     spec: Annotated[
         V1PodDisruptionBudgetSpec,
         Field(
-            description="""Specification of the desired behavior of the PodDisruptionBudget.""",
+            description="""spec is the specification of the desired behavior of the PodDisruptionBudget.""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1PodDisruptionBudgetSpec)),
     ] = V1PodDisruptionBudgetSpec()
 
     status: Annotated[
-        V1PodDisruptionBudgetStatus | None,
+        V1PodDisruptionBudgetStatus,
         Field(
-            description="""Most recently observed status of the PodDisruptionBudget.""",
-            exclude_if=lambda v: v is None,
+            description="""status is the most recently observed status of the PodDisruptionBudget.""",
+            exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
-    ] = None
+        BeforeValidator(_default_if_none(V1PodDisruptionBudgetStatus)),
+    ] = V1PodDisruptionBudgetStatus()

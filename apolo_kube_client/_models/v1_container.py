@@ -128,7 +128,7 @@ class V1Container(BaseConfiguredModel):
         list[V1ContainerResizePolicy],
         Field(
             alias="resizePolicy",
-            description="""Resources resize policy for the container.""",
+            description="""Resources resize policy for the container. This field cannot be set on ephemeral containers.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),

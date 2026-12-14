@@ -32,7 +32,7 @@ class V1Toleration(BaseConfiguredModel):
     operator: Annotated[
         str | None,
         Field(
-            description="""Operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a pod can tolerate all taints of a particular category.""",
+            description="""Operator represents a key's relationship to the value. Valid operators are Exists, Equal, Lt, and Gt. Defaults to Equal. Exists is equivalent to wildcard for value, so that a pod can tolerate all taints of a particular category. Lt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators).""",
             exclude_if=lambda v: v is None,
         ),
     ] = None

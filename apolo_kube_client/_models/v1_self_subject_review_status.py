@@ -21,7 +21,7 @@ class V1SelfSubjectReviewStatus(BaseConfiguredModel):
         V1UserInfo,
         Field(
             alias="userInfo",
-            description="""User attributes of the user making this request.""",
+            description="""userInfo is a set of attributes belonging to the user making this request.""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1UserInfo)),

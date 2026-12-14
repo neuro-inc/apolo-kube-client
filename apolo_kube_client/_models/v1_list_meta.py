@@ -3,6 +3,7 @@ from typing import Annotated, ClassVar, Final
 from pydantic import Field
 
 from .base_model import BaseConfiguredModel
+from .v1_shard_info import V1ShardInfo
 
 
 __all__ = ("V1ListMeta",)
@@ -47,6 +48,17 @@ class V1ListMeta(BaseConfiguredModel):
         Field(
             alias="selfLink",
             description="""Deprecated: selfLink is a legacy read-only field that is no longer populated by the system.""",
+            exclude_if=lambda v: v is None,
+        ),
+    ] = None
+
+    shard_info: Annotated[
+        V1ShardInfo | None,
+        Field(
+            alias="shardInfo",
+            description="""shardInfo is set when the list is a filtered subset of the full collection, as selected by a shard selector on the request. It echoes back the selector so clients can verify which shard they received and merge sharded responses. Clients should not cache sharded list responses as a full representation of the collection.
+
+This is an alpha field and requires enabling the ShardedListAndWatch feature gate.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None

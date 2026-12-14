@@ -31,7 +31,7 @@ class V1ResourceAttributes(BaseConfiguredModel):
     group: Annotated[
         str | None,
         Field(
-            description="""Group is the API Group of the Resource.  "*" means all.""",
+            description="""group is the API Group of the Resource.  "*" means all.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -49,7 +49,7 @@ class V1ResourceAttributes(BaseConfiguredModel):
     name: Annotated[
         str | None,
         Field(
-            description="""Name is the name of the resource being requested for a "get" or deleted for a "delete". "" (empty) means all.""",
+            description="""name is the name of the resource being requested for a "get" or deleted for a "delete". "" (empty) means all.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -57,7 +57,7 @@ class V1ResourceAttributes(BaseConfiguredModel):
     namespace: Annotated[
         str | None,
         Field(
-            description="""Namespace is the namespace of the action being requested.  Currently, there is no distinction between no namespace and all namespaces "" (empty) is defaulted for LocalSubjectAccessReviews "" (empty) is empty for cluster-scoped resources "" (empty) means "all" for namespace scoped resources from a SubjectAccessReview or SelfSubjectAccessReview""",
+            description="""namespace is the namespace of the action being requested.  Currently, there is no distinction between no namespace and all namespaces "" (empty) is defaulted for LocalSubjectAccessReviews "" (empty) is empty for cluster-scoped resources "" (empty) means "all" for namespace scoped resources from a SubjectAccessReview or SelfSubjectAccessReview""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -65,7 +65,7 @@ class V1ResourceAttributes(BaseConfiguredModel):
     resource: Annotated[
         str | None,
         Field(
-            description="""Resource is one of the existing resource types.  "*" means all.""",
+            description="""resource is one of the existing resource types.  "*" means all.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -73,7 +73,7 @@ class V1ResourceAttributes(BaseConfiguredModel):
     subresource: Annotated[
         str | None,
         Field(
-            description="""Subresource is one of the existing resource types.  "" means none.""",
+            description="""subresource is one of the existing resource types.  "" means none.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -81,7 +81,7 @@ class V1ResourceAttributes(BaseConfiguredModel):
     verb: Annotated[
         str | None,
         Field(
-            description="""Verb is a kubernetes resource API verb, like: get, list, watch, create, update, delete, proxy.  "*" means all.""",
+            description="""verb is a kubernetes resource API verb, like: get, list, watch, create, update, delete, proxy.  "*" means all.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -89,7 +89,7 @@ class V1ResourceAttributes(BaseConfiguredModel):
     version: Annotated[
         str | None,
         Field(
-            description="""Version is the API Version of the Resource.  "*" means all.""",
+            description="""version is the API Version of the Resource.  "*" means all.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None

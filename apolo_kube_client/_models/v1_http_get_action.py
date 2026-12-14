@@ -50,6 +50,14 @@ class V1HTTPGetAction(BaseConfiguredModel):
         ),
     ]
 
+    protocol: Annotated[
+        str | None,
+        Field(
+            description="""Protocol selects the wire protocol for the probe connection. Nil defaults to HTTP/1.1.""",
+            exclude_if=lambda v: v is None,
+        ),
+    ] = None
+
     scheme: Annotated[
         str | None,
         Field(

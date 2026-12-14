@@ -13,6 +13,14 @@ class V1GRPCAction(BaseConfiguredModel):
 
     kubernetes_ref: ClassVar[Final[str]] = "io.k8s.api.core.v1.GRPCAction"
 
+    mode: Annotated[
+        str | None,
+        Field(
+            description="""mode specifies the connection mode for the gRPC health probe. Set to "TLS" to use TLS without certificate verification. Set to "Plaintext" to use a plaintext (insecure) connection explicitly. If not specified, the probe uses a plaintext (insecure) connection.""",
+            exclude_if=lambda v: v is None,
+        ),
+    ] = None
+
     port: Annotated[
         int,
         Field(

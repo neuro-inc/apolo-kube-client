@@ -38,7 +38,7 @@ class V1Role(ResourceModel):
     metadata: Annotated[
         V1ObjectMeta,
         Field(
-            description="""Standard object's metadata.""",
+            description="""metadata is the standard object's metadata.""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1ObjectMeta)),
@@ -47,7 +47,7 @@ class V1Role(ResourceModel):
     rules: Annotated[
         list[V1PolicyRule],
         Field(
-            description="""Rules holds all the PolicyRules for this Role""",
+            description="""rules holds all the PolicyRules for this Role""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),

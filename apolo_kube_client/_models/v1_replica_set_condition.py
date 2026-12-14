@@ -40,8 +40,17 @@ class V1ReplicaSetCondition(BaseConfiguredModel):
     ] = None
 
     status: Annotated[
-        str,
-        Field(description="""Status of the condition, one of True, False, Unknown."""),
-    ]
+        str | None,
+        Field(
+            description="""Status of the condition, one of True, False, Unknown.""",
+            exclude_if=lambda v: v is None,
+        ),
+    ] = None
 
-    type: Annotated[str, Field(description="""Type of replica set condition.""")]
+    type: Annotated[
+        str | None,
+        Field(
+            description="""Type of replica set condition.""",
+            exclude_if=lambda v: v is None,
+        ),
+    ] = None

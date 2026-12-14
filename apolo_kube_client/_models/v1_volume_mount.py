@@ -1,8 +1,9 @@
 from typing import Annotated, ClassVar, Final
 
-from pydantic import Field
+from pydantic import BeforeValidator, Field
 
 from .base_model import BaseConfiguredModel
+from .utils import _collection_if_none
 
 
 __all__ = ("V1VolumeMount",)
@@ -13,11 +14,21 @@ class V1VolumeMount(BaseConfiguredModel):
 
     kubernetes_ref: ClassVar[Final[str]] = "io.k8s.api.core.v1.VolumeMount"
 
+    bind_mount_options: Annotated[
+        list[str],
+        Field(
+            alias="bindMountOptions",
+            description="""bindMountOptions is the list of additional bind mount options to apply when mounting this volume into the container. Allowed values are noexec, nodev, and nosuid. These are Linux mount options and have no effect on Windows nodes. This field is not supported with image volumes. This is an alpha field and requires enabling the VolumeBindMountOptions feature gate.""",
+            exclude_if=lambda v: v == [],
+        ),
+        BeforeValidator(_collection_if_none("[]")),
+    ] = []
+
     mount_path: Annotated[
         str,
         Field(
             alias="mountPath",
-            description="""Path within the container at which the volume should be mounted.  Must not contain ':'.""",
+            description="""Path within the container at which the volume should be mounted.""",
         ),
     ]
 

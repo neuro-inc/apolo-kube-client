@@ -30,5 +30,9 @@ host can be "precise" which is a domain name without the terminating dot of a ne
     ] = None
 
     http: Annotated[
-        V1HTTPIngressRuleValue | None, Field(exclude_if=lambda v: v is None)
+        V1HTTPIngressRuleValue | None,
+        Field(
+            description="""http is a HTTP IngressRuleValue, which contains a list of http selectors""",
+            exclude_if=lambda v: v is None,
+        ),
     ] = None

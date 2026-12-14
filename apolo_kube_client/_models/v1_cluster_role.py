@@ -25,7 +25,7 @@ class V1ClusterRole(ResourceModel):
         V1AggregationRule,
         Field(
             alias="aggregationRule",
-            description="""AggregationRule is an optional field that describes how to build the Rules for this ClusterRole. If AggregationRule is set, then the Rules are controller managed and direct changes to Rules will be stomped by the controller.""",
+            description="""aggregationRule is an optional field that describes how to build the Rules for this ClusterRole. If AggregationRule is set, then the Rules are controller managed and direct changes to Rules will be stomped by the controller.""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1AggregationRule)),
@@ -49,7 +49,7 @@ class V1ClusterRole(ResourceModel):
     metadata: Annotated[
         V1ObjectMeta,
         Field(
-            description="""Standard object's metadata.""",
+            description="""metadata is the standard object's metadata.""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1ObjectMeta)),
@@ -58,7 +58,7 @@ class V1ClusterRole(ResourceModel):
     rules: Annotated[
         list[V1PolicyRule],
         Field(
-            description="""Rules holds all the PolicyRules for this ClusterRole""",
+            description="""rules holds all the PolicyRules for this ClusterRole""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),

@@ -1,0 +1,52 @@
+from typing import Annotated, ClassVar, Final
+
+from pydantic import BeforeValidator, Field
+
+from .base import CollectionModel
+from .utils import KubeMeta, _default_if_none
+from .v1_cluster_trust_bundle import V1ClusterTrustBundle
+from .v1_list_meta import V1ListMeta
+
+
+__all__ = ("V1ClusterTrustBundleList",)
+
+
+class V1ClusterTrustBundleList(CollectionModel[V1ClusterTrustBundle]):
+    """ClusterTrustBundleList is a collection of ClusterTrustBundle objects"""
+
+    kubernetes_ref: ClassVar[Final[str]] = (
+        "io.k8s.api.certificates.v1.ClusterTrustBundleList"
+    )
+
+    kubernetes_meta: ClassVar[Final[tuple[KubeMeta, ...]]] = KubeMeta(
+        group="certificates.k8s.io", kind="ClusterTrustBundleList", version="v1"
+    )
+
+    api_version: Annotated[
+        str,
+        Field(
+            alias="apiVersion",
+            description="""APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources""",
+        ),
+    ] = "certificates.k8s.io/v1"
+
+    items: Annotated[
+        list[V1ClusterTrustBundle],
+        Field(description="""items is a collection of ClusterTrustBundle objects"""),
+    ]
+
+    kind: Annotated[
+        str,
+        Field(
+            description="""Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds"""
+        ),
+    ] = "ClusterTrustBundleList"
+
+    metadata: Annotated[
+        V1ListMeta,
+        Field(
+            description="""metadata contains the list metadata.""",
+            exclude_if=lambda v: not v.__pydantic_fields_set__,
+        ),
+        BeforeValidator(_default_if_none(V1ListMeta)),
+    ] = V1ListMeta()

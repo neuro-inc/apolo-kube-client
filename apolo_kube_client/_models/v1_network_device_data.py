@@ -20,7 +20,7 @@ class V1NetworkDeviceData(BaseConfiguredModel):
             alias="hardwareAddress",
             description="""HardwareAddress represents the hardware address (e.g. MAC Address) of the device's network interface.
 
-Must not be longer than 128 characters.""",
+Must not be longer than 128 bytes.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -31,7 +31,7 @@ Must not be longer than 128 characters.""",
             alias="interfaceName",
             description="""InterfaceName specifies the name of the network interface associated with the allocated device. This might be the name of a physical or virtual network interface being configured in the pod.
 
-Must not be longer than 256 characters.""",
+Must not be longer than 256 bytes.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None

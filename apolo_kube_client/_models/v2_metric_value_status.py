@@ -17,7 +17,7 @@ class V2MetricValueStatus(BaseConfiguredModel):
         int | None,
         Field(
             alias="averageUtilization",
-            description="""currentAverageUtilization is the current value of the average of the resource metric across all relevant pods, represented as a percentage of the requested value of the resource for the pods.""",
+            description="""averageUtilization is the current value of the average of the resource metric across all relevant pods, represented as a percentage of the requested value of the resource for the pods.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None

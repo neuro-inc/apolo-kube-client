@@ -19,7 +19,7 @@ class V1AggregationRule(BaseConfiguredModel):
         list[V1LabelSelector],
         Field(
             alias="clusterRoleSelectors",
-            description="""ClusterRoleSelectors holds a list of selectors which will be used to find ClusterRoles and create the rules. If any of the selectors match, then the ClusterRole's permissions will be added""",
+            description="""clusterRoleSelectors holds a list of selectors which will be used to find ClusterRoles and create the rules. If any of the selectors match, then the ClusterRole's permissions will be added""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),

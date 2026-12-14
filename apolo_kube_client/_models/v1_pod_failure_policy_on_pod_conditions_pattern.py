@@ -16,11 +16,12 @@ class V1PodFailurePolicyOnPodConditionsPattern(BaseConfiguredModel):
     )
 
     status: Annotated[
-        str,
+        str | None,
         Field(
-            description="""Specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True."""
+            description="""Specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.""",
+            exclude_if=lambda v: v is None,
         ),
-    ]
+    ] = None
 
     type: Annotated[
         str,

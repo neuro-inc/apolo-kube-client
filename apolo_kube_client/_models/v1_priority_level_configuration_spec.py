@@ -28,13 +28,12 @@ class V1PriorityLevelConfigurationSpec(BaseConfiguredModel):
     ] = V1ExemptPriorityLevelConfiguration()
 
     limited: Annotated[
-        V1LimitedPriorityLevelConfiguration,
+        V1LimitedPriorityLevelConfiguration | None,
         Field(
             description="""`limited` specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if `type` is `"Limited"`.""",
-            exclude_if=lambda v: not v.__pydantic_fields_set__,
+            exclude_if=lambda v: v is None,
         ),
-        BeforeValidator(_default_if_none(V1LimitedPriorityLevelConfiguration)),
-    ] = V1LimitedPriorityLevelConfiguration()
+    ] = None
 
     type: Annotated[
         str,

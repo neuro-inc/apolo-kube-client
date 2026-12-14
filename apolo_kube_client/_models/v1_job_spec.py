@@ -4,6 +4,7 @@ from pydantic import BeforeValidator, Field
 
 from .base_model import BaseConfiguredModel
 from .utils import _default_if_none
+from .v1_job_scheduling_configuration import V1JobSchedulingConfiguration
 from .v1_label_selector import V1LabelSelector
 from .v1_pod_failure_policy import V1PodFailurePolicy
 from .v1_pod_template_spec import V1PodTemplateSpec
@@ -72,9 +73,7 @@ More completion modes can be added in the future. If the Job controller observes
         str | None,
         Field(
             alias="managedBy",
-            description="""ManagedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
-
-This field is beta-level. The job controller accepts setting the field when the feature gate JobManagedBy is enabled (enabled by default).""",
+            description="""ManagedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -127,6 +126,15 @@ When using podFailurePolicy, Failed is the the only allowed value. TerminatingOr
             exclude_if=lambda v: v is None,
         ),
     ] = None
+
+    scheduling: Annotated[
+        V1JobSchedulingConfiguration,
+        Field(
+            description="""scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is alpha-level and requires the WorkloadWithJob feature gate. This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.""",
+            exclude_if=lambda v: not v.__pydantic_fields_set__,
+        ),
+        BeforeValidator(_default_if_none(V1JobSchedulingConfiguration)),
+    ] = V1JobSchedulingConfiguration()
 
     selector: Annotated[
         V1LabelSelector,

@@ -34,7 +34,9 @@ Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must
         Field(
             description="""Devices lists some or all of the devices in this pool.
 
-Must not have more than 128 entries.""",
+Must not have more than 128 entries. If any device uses taints or consumes counters the limit is 64.
+
+Only one of Devices and SharedCounters can be set in a ResourceSlice.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),
@@ -45,7 +47,7 @@ Must not have more than 128 entries.""",
         Field(
             description="""Driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
 
-Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. This field is immutable."""
+Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. This field is immutable."""
         ),
     ]
 
@@ -75,6 +77,17 @@ Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must
         ),
     ] = None
 
+    partition_type_attribute: Annotated[
+        str | None,
+        Field(
+            alias="partitionTypeAttribute",
+            description="""PartitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
+
+When set, every partitionable device in the slice must carry the attribute and devices sharing a value must share the same ConsumesCounters cost.""",
+            exclude_if=lambda v: v is None,
+        ),
+    ] = None
+
     per_device_node_selection: Annotated[
         bool | None,
         Field(
@@ -99,9 +112,28 @@ Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must
             alias="sharedCounters",
             description="""SharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
 
-The names of the SharedCounters must be unique in the ResourceSlice.
+The names of the counter sets must be unique in the ResourcePool.
 
-The maximum number of counters in all sets is 32.""",
+Only one of Devices and SharedCounters can be set in a ResourceSlice.
+
+The maximum number of counter sets is 8.""",
+            exclude_if=lambda v: v == [],
+        ),
+        BeforeValidator(_collection_if_none("[]")),
+    ] = []
+
+    skip_node_operations: Annotated[
+        list[str],
+        Field(
+            alias="skipNodeOperations",
+            description="""SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
+
+- "NodePrepareResources": NodePrepareResources gRPC calls are skipped. This
+  value cannot be specified unless "NodeUnprepareResources" is also listed
+  (or "*" is specified).
+- "NodeUnprepareResources": NodeUnprepareResources gRPC calls are skipped. - "*": All node-local resource operations are skipped.
+
+Other values may be added in the future. The kubelet must ignore unknown values.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),

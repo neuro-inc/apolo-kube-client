@@ -39,7 +39,7 @@ class V1ClusterRoleBinding(ResourceModel):
     metadata: Annotated[
         V1ObjectMeta,
         Field(
-            description="""Standard object's metadata.""",
+            description="""metadata is the standard object's metadata.""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1ObjectMeta)),
@@ -49,14 +49,14 @@ class V1ClusterRoleBinding(ResourceModel):
         V1RoleRef,
         Field(
             alias="roleRef",
-            description="""RoleRef can only reference a ClusterRole in the global namespace. If the RoleRef cannot be resolved, the Authorizer must return an error. This field is immutable.""",
+            description="""roleRef can only reference a ClusterRole in the global namespace. If the RoleRef cannot be resolved, the Authorizer must return an error. This field is immutable.""",
         ),
     ]
 
     subjects: Annotated[
         list[RbacV1Subject],
         Field(
-            description="""Subjects holds references to the objects the role applies to.""",
+            description="""subjects holds references to the objects the role applies to.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),

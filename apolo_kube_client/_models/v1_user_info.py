@@ -17,7 +17,7 @@ class V1UserInfo(BaseConfiguredModel):
     extra: Annotated[
         dict[str, list[str]],
         Field(
-            description="""Any additional information provided by the authenticator.""",
+            description="""extra is any additional information provided by the authenticator.""",
             exclude_if=lambda v: v == {},
         ),
         BeforeValidator(_collection_if_none("{}")),
@@ -26,7 +26,7 @@ class V1UserInfo(BaseConfiguredModel):
     groups: Annotated[
         list[str],
         Field(
-            description="""The names of groups this user is a part of.""",
+            description="""groups is the names of groups this user is a part of.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),
@@ -35,7 +35,7 @@ class V1UserInfo(BaseConfiguredModel):
     uid: Annotated[
         str | None,
         Field(
-            description="""A unique value that identifies this user across time. If this user is deleted and another user by the same name is added, they will have different UIDs.""",
+            description="""uid is a unique value that identifies this user across time. If this user is deleted and another user by the same name is added, they will have different UIDs.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -43,7 +43,7 @@ class V1UserInfo(BaseConfiguredModel):
     username: Annotated[
         str | None,
         Field(
-            description="""The name that uniquely identifies this user among all active users.""",
+            description="""username is the name that uniquely identifies this user among all active users.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None

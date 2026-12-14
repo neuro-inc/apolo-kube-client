@@ -44,15 +44,11 @@ class V1FlowSchemaCondition(BaseConfiguredModel):
     status: Annotated[
         str | None,
         Field(
-            description="""`status` is the status of the condition. Can be True, False, Unknown. Required.""",
+            description="""`status` is the status of the condition. Should be specified and set to one of True, False, Unknown.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
 
     type: Annotated[
-        str | None,
-        Field(
-            description="""`type` is the type of the condition. Required.""",
-            exclude_if=lambda v: v is None,
-        ),
-    ] = None
+        str, Field(description="""`type` is the type of the condition. Required.""")
+    ]

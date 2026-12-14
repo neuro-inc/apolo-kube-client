@@ -29,7 +29,7 @@ class V2ObjectMetricStatus(BaseConfiguredModel):
         V2CrossVersionObjectReference,
         Field(
             alias="describedObject",
-            description="""DescribedObject specifies the descriptions of a object,such as kind,name apiVersion""",
+            description="""describedObject specifies the descriptions of a object,such as kind,name apiVersion""",
         ),
     ]
 

@@ -40,7 +40,7 @@ class V1FCVolumeSource(BaseConfiguredModel):
         ),
     ] = None
 
-    target_ww_ns: Annotated[
+    target_wwns: Annotated[
         list[str],
         Field(
             alias="targetWWNs",

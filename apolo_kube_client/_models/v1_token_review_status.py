@@ -20,7 +20,7 @@ class V1TokenReviewStatus(BaseConfiguredModel):
     audiences: Annotated[
         list[str],
         Field(
-            description="""Audiences are audience identifiers chosen by the authenticator that are compatible with both the TokenReview and token. An identifier is any identifier in the intersection of the TokenReviewSpec audiences and the token's audiences. A client of the TokenReview API that sets the spec.audiences field should validate that a compatible audience identifier is returned in the status.audiences field to ensure that the TokenReview server is audience aware. If a TokenReview returns an empty status.audience field where status.authenticated is "true", the token is valid against the audience of the Kubernetes API server.""",
+            description="""audiences are audience identifiers chosen by the authenticator that are compatible with both the TokenReview and token. An identifier is any identifier in the intersection of the TokenReviewSpec audiences and the token's audiences. A client of the TokenReview API that sets the spec.audiences field should validate that a compatible audience identifier is returned in the status.audiences field to ensure that the TokenReview server is audience aware. If a TokenReview returns an empty status.audience field where status.authenticated is "true", the token is valid against the audience of the Kubernetes API server.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),
@@ -29,7 +29,7 @@ class V1TokenReviewStatus(BaseConfiguredModel):
     authenticated: Annotated[
         bool | None,
         Field(
-            description="""Authenticated indicates that the token was associated with a known user.""",
+            description="""authenticated indicates that the token was associated with a known user.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -37,7 +37,7 @@ class V1TokenReviewStatus(BaseConfiguredModel):
     error: Annotated[
         str | None,
         Field(
-            description="""Error indicates that the token couldn't be checked""",
+            description="""error indicates that the token couldn't be checked""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -45,7 +45,7 @@ class V1TokenReviewStatus(BaseConfiguredModel):
     user: Annotated[
         V1UserInfo,
         Field(
-            description="""User is the UserInfo associated with the provided token.""",
+            description="""user is the UserInfo associated with the provided token.""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1UserInfo)),

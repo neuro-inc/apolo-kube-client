@@ -17,11 +17,18 @@ class V1TokenRequestStatus(BaseConfiguredModel):
     )
 
     expiration_timestamp: Annotated[
-        datetime,
+        datetime | None,
         Field(
             alias="expirationTimestamp",
-            description="""ExpirationTimestamp is the time of expiration of the returned token.""",
+            description="""expirationTimestamp is the time of expiration of the returned token.""",
+            exclude_if=lambda v: v is None,
         ),
-    ]
+    ] = None
 
-    token: Annotated[str, Field(description="""Token is the opaque bearer token.""")]
+    token: Annotated[
+        str | None,
+        Field(
+            description="""token is the opaque bearer token.""",
+            exclude_if=lambda v: v is None,
+        ),
+    ] = None

@@ -12,7 +12,7 @@ __all__ = ("V1SubjectAccessReviewSpec",)
 
 
 class V1SubjectAccessReviewSpec(BaseConfiguredModel):
-    """SubjectAccessReviewSpec is a description of the access request.  Exactly one of ResourceAuthorizationAttributes and NonResourceAuthorizationAttributes must be set"""
+    """SubjectAccessReviewSpec is a description of the access request.  Exactly one of resourceAttributes and nonResourceAttributes must be set"""
 
     kubernetes_ref: ClassVar[Final[str]] = (
         "io.k8s.api.authorization.v1.SubjectAccessReviewSpec"
@@ -21,7 +21,7 @@ class V1SubjectAccessReviewSpec(BaseConfiguredModel):
     extra: Annotated[
         dict[str, list[str]],
         Field(
-            description="""Extra corresponds to the user.Info.GetExtra() method from the authenticator.  Since that is input to the authorizer it needs a reflection here.""",
+            description="""extra corresponds to the user.Info.GetExtra() method from the authenticator.  Since that is input to the authorizer it needs a reflection here.""",
             exclude_if=lambda v: v == {},
         ),
         BeforeValidator(_collection_if_none("{}")),
@@ -30,7 +30,7 @@ class V1SubjectAccessReviewSpec(BaseConfiguredModel):
     groups: Annotated[
         list[str],
         Field(
-            description="""Groups is the groups you're testing for.""",
+            description="""groups is the groups you're testing for.""",
             exclude_if=lambda v: v == [],
         ),
         BeforeValidator(_collection_if_none("[]")),
@@ -40,7 +40,7 @@ class V1SubjectAccessReviewSpec(BaseConfiguredModel):
         V1NonResourceAttributes,
         Field(
             alias="nonResourceAttributes",
-            description="""NonResourceAttributes describes information for a non-resource access request""",
+            description="""nonResourceAttributes describes information for a non-resource access request""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1NonResourceAttributes)),
@@ -50,7 +50,7 @@ class V1SubjectAccessReviewSpec(BaseConfiguredModel):
         V1ResourceAttributes,
         Field(
             alias="resourceAttributes",
-            description="""ResourceAuthorizationAttributes describes information for a resource access request""",
+            description="""resourceAttributes describes information for a resource access request""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1ResourceAttributes)),
@@ -59,7 +59,7 @@ class V1SubjectAccessReviewSpec(BaseConfiguredModel):
     uid: Annotated[
         str | None,
         Field(
-            description="""UID information about the requesting user.""",
+            description="""uid information about the requesting user.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -67,7 +67,7 @@ class V1SubjectAccessReviewSpec(BaseConfiguredModel):
     user: Annotated[
         str | None,
         Field(
-            description="""User is the user you're testing for. If you specify "User" but not "Groups", then is it interpreted as "What if User were not a member of any groups""",
+            description="""user is the user you're testing for. If you specify "User" but not "Groups", then is it interpreted as "What if User were not a member of any groups""",
             exclude_if=lambda v: v is None,
         ),
     ] = None

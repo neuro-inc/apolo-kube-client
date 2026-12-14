@@ -37,7 +37,7 @@ class V1HorizontalPodAutoscalerSpec(BaseConfiguredModel):
         V1CrossVersionObjectReference,
         Field(
             alias="scaleTargetRef",
-            description="""reference to scaled resource; horizontal pod autoscaler will learn the current resource consumption and will set the desired number of pods by using its Scale subresource.""",
+            description="""scaleTargetRef is the reference to scaled resource; horizontal pod autoscaler will learn the current resource consumption and will set the desired number of pods by using its Scale subresource.""",
         ),
     ]
 

@@ -40,16 +40,15 @@ class V1alpha2LeaseCandidate(ResourceModel):
     metadata: Annotated[
         V1ObjectMeta,
         Field(
-            description="""More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata""",
+            description="""metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata""",
             exclude_if=lambda v: not v.__pydantic_fields_set__,
         ),
         BeforeValidator(_default_if_none(V1ObjectMeta)),
     ] = V1ObjectMeta()
 
     spec: Annotated[
-        V1alpha2LeaseCandidateSpec | None,
+        V1alpha2LeaseCandidateSpec,
         Field(
-            description="""spec contains the specification of the Lease. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status""",
-            exclude_if=lambda v: v is None,
+            description="""spec contains the specification of the Lease. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status"""
         ),
-    ] = None
+    ]

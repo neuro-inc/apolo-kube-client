@@ -6,6 +6,7 @@ from .base import ResourceModel
 from .utils import KubeMeta, _default_if_none
 from .v1_object_meta import V1ObjectMeta
 from .v1alpha3_device_taint_rule_spec import V1alpha3DeviceTaintRuleSpec
+from .v1alpha3_device_taint_rule_status import V1alpha3DeviceTaintRuleStatus
 
 
 __all__ = ("V1alpha3DeviceTaintRule",)
@@ -54,3 +55,12 @@ class V1alpha3DeviceTaintRule(ResourceModel):
 Changing the spec automatically increments the metadata.generation number."""
         ),
     ]
+
+    status: Annotated[
+        V1alpha3DeviceTaintRuleStatus,
+        Field(
+            description="""Status provides information about what was requested in the spec.""",
+            exclude_if=lambda v: not v.__pydantic_fields_set__,
+        ),
+        BeforeValidator(_default_if_none(V1alpha3DeviceTaintRuleStatus)),
+    ] = V1alpha3DeviceTaintRuleStatus()

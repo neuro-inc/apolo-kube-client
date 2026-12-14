@@ -46,12 +46,11 @@ class V1ReplicaSet(ResourceModel):
     ] = V1ObjectMeta()
 
     spec: Annotated[
-        V1ReplicaSetSpec | None,
+        V1ReplicaSetSpec,
         Field(
-            description="""Spec defines the specification of the desired behavior of the ReplicaSet. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status""",
-            exclude_if=lambda v: v is None,
+            description="""Spec defines the specification of the desired behavior of the ReplicaSet. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status"""
         ),
-    ] = None
+    ]
 
     status: Annotated[
         V1ReplicaSetStatus | None,

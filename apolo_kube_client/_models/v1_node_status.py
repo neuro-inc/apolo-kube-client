@@ -78,6 +78,16 @@ class V1NodeStatus(BaseConfiguredModel):
         BeforeValidator(_default_if_none(V1NodeDaemonEndpoints)),
     ] = V1NodeDaemonEndpoints()
 
+    declared_features: Annotated[
+        list[str],
+        Field(
+            alias="declaredFeatures",
+            description="""DeclaredFeatures represents the features related to feature gates that are declared by the node.""",
+            exclude_if=lambda v: v == [],
+        ),
+        BeforeValidator(_collection_if_none("[]")),
+    ] = []
+
     features: Annotated[
         V1NodeFeatures,
         Field(

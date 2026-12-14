@@ -1,0 +1,64 @@
+from typing import Annotated, ClassVar, Final
+
+from pydantic import BeforeValidator, Field
+
+from .base import ResourceModel
+from .utils import KubeMeta, _default_if_none
+from .v1_mutating_admission_policy_binding_spec import (
+    V1MutatingAdmissionPolicyBindingSpec,
+)
+from .v1_object_meta import V1ObjectMeta
+
+
+__all__ = ("V1MutatingAdmissionPolicyBinding",)
+
+
+class V1MutatingAdmissionPolicyBinding(ResourceModel):
+    """MutatingAdmissionPolicyBinding binds the MutatingAdmissionPolicy with parametrized resources. MutatingAdmissionPolicyBinding and the optional parameter resource together define how cluster administrators configure policies for clusters.
+
+    For a given admission request, each binding will cause its policy to be evaluated N times, where N is 1 for policies/bindings that don't use params, otherwise N is the number of parameters selected by the binding. Each evaluation is constrained by a [runtime cost budget](https://kubernetes.io/docs/reference/using-api/cel/#runtime-cost-budget).
+
+    Adding/removing policies, bindings, or params can not affect whether a given (policy, binding, param) combination is within its own CEL budget."""
+
+    kubernetes_ref: ClassVar[Final[str]] = (
+        "io.k8s.api.admissionregistration.v1.MutatingAdmissionPolicyBinding"
+    )
+
+    kubernetes_meta: ClassVar[Final[tuple[KubeMeta, ...]]] = KubeMeta(
+        group="admissionregistration.k8s.io",
+        kind="MutatingAdmissionPolicyBinding",
+        version="v1",
+    )
+
+    api_version: Annotated[
+        str,
+        Field(
+            alias="apiVersion",
+            description="""APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources""",
+        ),
+    ] = "admissionregistration.k8s.io/v1"
+
+    kind: Annotated[
+        str,
+        Field(
+            description="""Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds"""
+        ),
+    ] = "MutatingAdmissionPolicyBinding"
+
+    metadata: Annotated[
+        V1ObjectMeta,
+        Field(
+            description="""metadata is the standard object metadata; More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata.""",
+            exclude_if=lambda v: not v.__pydantic_fields_set__,
+        ),
+        BeforeValidator(_default_if_none(V1ObjectMeta)),
+    ] = V1ObjectMeta()
+
+    spec: Annotated[
+        V1MutatingAdmissionPolicyBindingSpec,
+        Field(
+            description="""spec defines the desired behavior of the MutatingAdmissionPolicyBinding.""",
+            exclude_if=lambda v: not v.__pydantic_fields_set__,
+        ),
+        BeforeValidator(_default_if_none(V1MutatingAdmissionPolicyBindingSpec)),
+    ] = V1MutatingAdmissionPolicyBindingSpec()

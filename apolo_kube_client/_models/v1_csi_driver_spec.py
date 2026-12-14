@@ -45,7 +45,7 @@ Defaults to ReadWriteOnceWithFSType, which will examine each volume to determine
             alias="nodeAllocatableUpdatePeriodSeconds",
             description="""nodeAllocatableUpdatePeriodSeconds specifies the interval between periodic updates of the CSINode allocatable capacity for this driver. When set, both periodic updates and updates triggered by capacity-related failures are enabled. If not set, no updates occur (neither periodic nor upon detecting capacity-related failures), and the allocatable.count remains static. The minimum allowed value for this field is 10 seconds.
 
-This is a beta feature and requires the MutableCSINodeAllocatableCount feature gate to be enabled.
+This feature requires the MutableCSINodeAllocatableCount feature gate to be enabled.
 
 This field is mutable.""",
             exclude_if=lambda v: v is None,
@@ -66,6 +66,21 @@ The following VolumeContext will be passed if podInfoOnMount is set to true. Thi
 "csi.storage.k8s.io/ephemeral" is a new feature in Kubernetes 1.16. It is only required for drivers which support both the "Persistent" and "Ephemeral" VolumeLifecycleMode. Other drivers can leave pod info disabled and/or ignore this field. As Kubernetes 1.15 doesn't support this field, drivers can only support one mode when deployed on such a cluster and the deployment determines which mode that is, for example via a command line parameter of the driver.
 
 This field was immutable in Kubernetes < 1.29 and now is mutable.""",
+            exclude_if=lambda v: v is None,
+        ),
+    ] = None
+
+    prevent_pod_scheduling_if_missing: Annotated[
+        bool | None,
+        Field(
+            alias="preventPodSchedulingIfMissing",
+            description="""preventPodSchedulingIfMissing indicates that the CSI driver wants to prevent pod scheduling if the CSI driver on the node is missing.
+
+Enabling this option will prevent the scheduler (or any other component which embeds default scheduler such as cluster-autoscaler) from scheduling pods to nodes where CSI driver is not installed.
+
+For components(such as cluster-autoscaler) that embed the scheduler and run pod placement simulations using scheduler plugins, they MUST be aware of CSI driver registration information via CSINode object. They must create simulated CSINode objects in addition to Node objects during scheduling simulation, otherwise if PreventPodSchedulingIfMissing is enabled globally for CSIDriver object, any newly created node may be rejected by the scheduler because of missing CSI driver information from the node.
+
+This is a beta feature and requires the VolumeLimitScaling feature gate to be enabled. Default is "false".""",
             exclude_if=lambda v: v is None,
         ),
     ] = None
@@ -92,6 +107,23 @@ When "true", the CSI driver must ensure that all volumes provided by this CSI dr
 When "false", Kubernetes won't pass any special SELinux mount options to the driver. This is typical for volumes that represent subdirectories of a bigger shared filesystem.
 
 Default is "false".""",
+            exclude_if=lambda v: v is None,
+        ),
+    ] = None
+
+    service_account_token_in_secrets: Annotated[
+        bool | None,
+        Field(
+            alias="serviceAccountTokenInSecrets",
+            description="""serviceAccountTokenInSecrets is an opt-in for CSI drivers to indicate that service account tokens should be passed via the Secrets field in NodePublishVolumeRequest instead of the VolumeContext field. The CSI specification provides a dedicated Secrets field for sensitive information like tokens, which is the appropriate mechanism for handling credentials. This addresses security concerns where sensitive tokens were being logged as part of volume context.
+
+When "true", kubelet will pass the tokens only in the Secrets field with the key "csi.storage.k8s.io/serviceAccount.tokens". The CSI driver must be updated to read tokens from the Secrets field instead of VolumeContext.
+
+When "false" or not set, kubelet will pass the tokens in VolumeContext with the key "csi.storage.k8s.io/serviceAccount.tokens" (existing behavior). This maintains backward compatibility with existing CSI drivers.
+
+This field can only be set when TokenRequests is configured. The API server will reject CSIDriver specs that set this field without TokenRequests.
+
+Default behavior if unset is to pass tokens in the VolumeContext field.""",
             exclude_if=lambda v: v is None,
         ),
     ] = None

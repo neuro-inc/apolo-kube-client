@@ -36,17 +36,22 @@ class V1PodDisruptionBudgetStatus(BaseConfiguredModel):
     ] = []
 
     current_healthy: Annotated[
-        int,
-        Field(alias="currentHealthy", description="""current number of healthy pods"""),
-    ]
+        int | None,
+        Field(
+            alias="currentHealthy",
+            description="""current number of healthy pods""",
+            exclude_if=lambda v: v is None,
+        ),
+    ] = None
 
     desired_healthy: Annotated[
-        int,
+        int | None,
         Field(
             alias="desiredHealthy",
             description="""minimum desired number of healthy pods""",
+            exclude_if=lambda v: v is None,
         ),
-    ]
+    ] = None
 
     disrupted_pods: Annotated[
         dict[str, datetime],
@@ -59,20 +64,22 @@ class V1PodDisruptionBudgetStatus(BaseConfiguredModel):
     ] = {}
 
     disruptions_allowed: Annotated[
-        int,
+        int | None,
         Field(
             alias="disruptionsAllowed",
             description="""Number of pod disruptions that are currently allowed.""",
+            exclude_if=lambda v: v is None,
         ),
-    ]
+    ] = None
 
     expected_pods: Annotated[
-        int,
+        int | None,
         Field(
             alias="expectedPods",
             description="""total number of pods counted by this disruption budget""",
+            exclude_if=lambda v: v is None,
         ),
-    ]
+    ] = None
 
     observed_generation: Annotated[
         int | None,

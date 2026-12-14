@@ -40,9 +40,11 @@ class V1EndpointSlice(ResourceModel):
     endpoints: Annotated[
         list[V1Endpoint],
         Field(
-            description="""endpoints is a list of unique endpoints in this slice. Each slice may include a maximum of 1000 endpoints."""
+            description="""endpoints is a list of unique endpoints in this slice. Each slice may include a maximum of 1000 endpoints.""",
+            exclude_if=lambda v: v == [],
         ),
-    ]
+        BeforeValidator(_collection_if_none("[]")),
+    ] = []
 
     kind: Annotated[
         str,

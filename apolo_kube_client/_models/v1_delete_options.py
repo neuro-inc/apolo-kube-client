@@ -54,8 +54,6 @@ class V1DeleteOptions(BaseConfiguredModel):
         KubeMeta(group="authorization.k8s.io", kind="DeleteOptions", version="v1beta1"),
         KubeMeta(group="autoscaling", kind="DeleteOptions", version="v1"),
         KubeMeta(group="autoscaling", kind="DeleteOptions", version="v2"),
-        KubeMeta(group="autoscaling", kind="DeleteOptions", version="v2beta1"),
-        KubeMeta(group="autoscaling", kind="DeleteOptions", version="v2beta2"),
         KubeMeta(group="batch", kind="DeleteOptions", version="v1"),
         KubeMeta(group="batch", kind="DeleteOptions", version="v1beta1"),
         KubeMeta(group="certificates.k8s.io", kind="DeleteOptions", version="v1"),
@@ -91,6 +89,7 @@ class V1DeleteOptions(BaseConfiguredModel):
         KubeMeta(
             group="internal.apiserver.k8s.io", kind="DeleteOptions", version="v1alpha1"
         ),
+        KubeMeta(group="lifecycle.k8s.io", kind="DeleteOptions", version="v1alpha1"),
         KubeMeta(group="networking.k8s.io", kind="DeleteOptions", version="v1"),
         KubeMeta(group="networking.k8s.io", kind="DeleteOptions", version="v1beta1"),
         KubeMeta(group="node.k8s.io", kind="DeleteOptions", version="v1"),
@@ -110,13 +109,14 @@ class V1DeleteOptions(BaseConfiguredModel):
         KubeMeta(group="resource.k8s.io", kind="DeleteOptions", version="v1beta1"),
         KubeMeta(group="resource.k8s.io", kind="DeleteOptions", version="v1beta2"),
         KubeMeta(group="scheduling.k8s.io", kind="DeleteOptions", version="v1"),
-        KubeMeta(group="scheduling.k8s.io", kind="DeleteOptions", version="v1alpha1"),
+        KubeMeta(group="scheduling.k8s.io", kind="DeleteOptions", version="v1alpha3"),
         KubeMeta(group="scheduling.k8s.io", kind="DeleteOptions", version="v1beta1"),
         KubeMeta(group="storage.k8s.io", kind="DeleteOptions", version="v1"),
         KubeMeta(group="storage.k8s.io", kind="DeleteOptions", version="v1alpha1"),
         KubeMeta(group="storage.k8s.io", kind="DeleteOptions", version="v1beta1"),
+        KubeMeta(group="storagemigration.k8s.io", kind="DeleteOptions", version="v1"),
         KubeMeta(
-            group="storagemigration.k8s.io", kind="DeleteOptions", version="v1alpha1"
+            group="storagemigration.k8s.io", kind="DeleteOptions", version="v1beta1"
         ),
     )
 
